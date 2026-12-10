@@ -70,6 +70,7 @@ document.addEventListener('DOMContentLoaded', function() {
   loadUserName();
   loadGrowth();
   loadDashboardOverview();
+  loadStatistics();
   loadSubjectProgress();
   loadTimeline();
   loadCaring();
@@ -589,6 +590,74 @@ function renderTimeline(events) {
       + '<div class="timeline-date">' + escapeHtml((e.date || '').slice(0, 10)) + '</div>'
       + '</div>';
   }).join('');
+}
+
+// 数据统计页：指标卡 + 三个环形图，全部来自真实接口
+function loadStatistics() {
+  var study = { streak: 0, todayHours: 0, weekHours: 0, sessions: 0 };
+  var tasks = { completed: 0, total: 0, completionRate: 0 };
+
+  var pStudy = fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      study = {
+        streak: s.streak_days || 0,
+        todayHours: s.today_hours || 0,
+        weekHours: s.week_hours || 0,
+        sessions: s.total_sessions || 0
+      };
+    })
+    .catch(function() {});
+
+  var pTasks = fetch('/api/tasks/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var t = (data && data.stats) || {};
+      tasks = {
+        completed: t.completed || 0,
+        total: t.total || 0,
+        completionRate: t.completion_rate || 0
+      };
+    })
+    .catch(function() {});
+
+  Promise.all([pStudy, pTasks]).then(function() {
+    setText('stats-hours', study.weekHours.toFixed(1));
+    setText('stats-streak', study.streak);
+    setText('stats-total-pomo', study.sessions);
+    setText('stats-completion', tasks.completionRate + '%');
+
+    // 今日目标：以 2 小时为默认目标
+    var todayGoal = 2;
+    var todayPct = Math.min(100, Math.round(study.todayHours / todayGoal * 100));
+    setGauge('g-today', todayPct);
+    setText('g-today-pct', todayPct + '%');
+    setText('g-today-sub', study.todayHours.toFixed(1) + ' / ' + todayGoal + ' h');
+
+    // 本周目标：以 14 小时为默认目标
+    var weekGoal = 14;
+    var weekPct = Math.min(100, Math.round(study.weekHours / weekGoal * 100));
+    setGauge('g-week', weekPct);
+    setText('g-week-pct', weekPct + '%');
+    setText('g-week-sub', study.weekHours.toFixed(1) + ' / ' + weekGoal + ' h');
+
+    // 任务完成率
+    var taskPct = tasks.total ? Math.round(tasks.completed / tasks.total * 100) : 0;
+    setGauge('g-task', taskPct);
+    setText('g-task-pct', taskPct + '%');
+    setText('g-task-sub', tasks.completed + ' / ' + tasks.total + ' 项');
+  });
+}
+
+// 环形进度：r=52，周长 2πr
+var GAUGE_CIRCUMFERENCE = 2 * Math.PI * 52;
+
+function setGauge(prefix, percent) {
+  var circle = document.getElementById(prefix + '-fill');
+  if (!circle) return;
+  circle.style.strokeDasharray = GAUGE_CIRCUMFERENCE;
+  circle.style.strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - percent / 100);
 }
 
 function setText(id, value) {
