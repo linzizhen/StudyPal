@@ -307,3 +307,41 @@ def test_spacing_tokens_exist():
     assert not missing, f"tokens.css 缺少：{missing}"
 
 
+# ==================== 7. 数据容器必须有渲染逻辑 ====================
+
+# 成长页里由 JS 填充的容器
+GROWTH_DATA_CONTAINERS = [
+    "subject-progress-list",
+    "week-stars-grid",
+    "timeline-list",
+]
+
+
+def test_data_containers_are_rendered_by_js():
+    """数据容器的 id 必须同时出现在 HTML 与 dashboard.js 中。
+
+    背景：截图里的成长页有两个卡片永远显示占位文案，
+    因为 subject-progress-list / timeline-list 在 JS 中零引用。
+    """
+    html = _read(DASHBOARD)
+    js = _read(os.path.join(PROJECT_ROOT, "static", "js", "dashboard.js"))
+
+    missing_html = [i for i in GROWTH_DATA_CONTAINERS if f'id="{i}"' not in html]
+    missing_js = [i for i in GROWTH_DATA_CONTAINERS if i not in js]
+
+    assert not missing_html, f"HTML 缺少容器：{missing_html}"
+    assert not missing_js, f"dashboard.js 从未引用这些容器（永远不会渲染）：{missing_js}"
+
+
+def test_empty_states_offer_an_action():
+    """空状态必须给出可点的下一步，而不是只有一句占位文字。"""
+    html = _read(DASHBOARD)
+    # 取成长页区块
+    section = html.split('id="section-growth"')[1].split('id="section-pomodoro"')[0]
+    empties = re.findall(r'<div class="empty-state">(.*?)</div>\s*</div>', section, re.S)
+    assert empties, "成长页没有空状态容器"
+    for block in empties:
+        assert "<button" in block, f"空状态缺少行动按钮：{block[:80]}"
+
+
+

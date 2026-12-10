@@ -292,46 +292,82 @@
         <div class="page-section hidden" id="section-growth">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">🌱</span><span>我的成长</span></div>
-                    <div class="title-sub">记录每一天的坚持，看着自己一点点变强</div>
+                    <h1 class="title-main"><span class="title-icon" aria-hidden="true">🌱</span><span>我的成长</span></h1>
+                    <p class="title-sub">记录每一天的坚持，看着自己一点点变强</p>
                 </div>
                 <button class="btn-primary" id="btn-add-subject">+ 添加科目</button>
             </div>
 
-            <div class="exam-countdown-card">
-                <div class="countdown-label">🔥 连续打卡</div>
-                <div class="countdown-number" id="growth-streak">0</div>
-                <div class="countdown-unit">天</div>
-                <div class="countdown-date" id="growth-encourage">每天来学一点，就很了不起啦</div>
-                <div class="growth-extra">
-                    <span class="growth-chip">📚 本周学习 <b id="growth-stat-hours">0.0</b> 小时</span>
-                    <span class="growth-chip">⭐ 本周星星 <b id="growth-stat-stars">0</b> 颗</span>
+            <!-- 今日概览：三个等宽指标，数字都有标签与单位 -->
+            <div class="growth-overview" role="group" aria-label="今日概览">
+                <div class="metric-card metric-card--streak">
+                    <div class="metric-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-label">连续打卡</div>
+                        <div class="metric-value"><span id="growth-streak">0</span><span class="metric-unit">天</span></div>
+                    </div>
+                </div>
+
+                <div class="metric-card metric-card--hours">
+                    <div class="metric-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-label">本周学习</div>
+                        <div class="metric-value"><span id="growth-stat-hours">0.0</span><span class="metric-unit">小时</span></div>
+                    </div>
+                </div>
+
+                <div class="metric-card metric-card--stars">
+                    <div class="metric-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-label">本周星星</div>
+                        <div class="metric-value"><span id="growth-stat-stars">0</span><span class="metric-unit">颗</span></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="two-column">
+            <p class="growth-encourage" id="growth-encourage">每天来学一点，就很了不起啦</p>
+
+            <div class="growth-grid">
                 <div class="card">
-                    <h2 class="card-header-title">📋 各科学习进度</h2>
-                    <div class="empty-state-large" id="subject-progress-list">暂无科目数据</div>
+                    <h2 class="card-header-title">各科学习进度</h2>
+                    <div class="subject-progress" id="subject-progress-list">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">📚</div>
+                            <p class="empty-state-text">还没有科目数据</p>
+                            <button class="btn-secondary btn-sm" type="button" data-section="challenges">去我的挑战添加</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="card">
-                    <h2 class="card-header-title">⭐ 本周小星星</h2>
-                    <div class="empty-state-large" id="week-stars-grid">还没有点亮星星，今天开始吧</div>
-                    <div class="score-target">
-                        <div id="week-stars-total">本周共 0 颗</div>
-                        <div class="score-diff">完成一个任务点亮 <span class="highlight">一颗星</span></div>
+                    <h2 class="card-header-title">本周小星星</h2>
+                    <div class="stars-grid" id="week-stars-grid" role="img" aria-label="本周点亮的小星星">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">⭐</div>
+                            <p class="empty-state-text">还没有点亮星星，今天开始吧</p>
+                            <button class="btn-secondary btn-sm" type="button" data-section="tasks">去做一个小任务</button>
+                        </div>
+                    </div>
+                    <div class="stars-meta">
+                        <span id="week-stars-total">本周共 0 颗</span>
+                        <span class="stars-hint">完成一个任务点亮一颗星</span>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h2 class="card-header-title">📅 我的足迹</h2>
+                <h2 class="card-header-title">我的足迹</h2>
                 <div class="timeline-list" id="timeline-list">
-                    <div class="timeline-item">
-                        <div class="timeline-name">还没有记录，今天就是第一天</div>
-                        <div class="timeline-badge">现在</div>
-                        <div class="timeline-date">--</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">📅</div>
+                        <p class="empty-state-text">还没有记录，今天就是第一天</p>
+                        <button class="btn-secondary btn-sm" type="button" data-section="pomodoro">开始第一次学习</button>
                     </div>
                 </div>
             </div>

@@ -268,6 +268,186 @@ textarea:focus-visible,
   border-radius: var(--r-sm);
 }
 
+/* ---------------------------- 我的成长页 ---------------------------- */
+.growth-overview {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.metric-card {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--card-padding-compact) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-md);
+  box-shadow: var(--card-shadow);
+  transition: transform var(--dur-base) var(--ease-out),
+              box-shadow var(--dur-base) var(--ease-out);
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.metric-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  border-radius: var(--r-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.metric-card--streak .metric-icon {
+  background: var(--color-primary-soft);
+  color: var(--color-primary-strong);
+}
+
+.metric-card--hours .metric-icon {
+  background: var(--palette-e8f6e0, var(--color-primary-soft));
+  color: var(--color-success);
+}
+
+.metric-card--stars .metric-icon {
+  background: var(--palette-fff4d6, var(--color-primary-soft));
+  color: var(--palette-8a6d00, var(--color-highlight));
+}
+
+.metric-body { min-width: 0; }
+
+.metric-label {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+  font-weight: 600;
+  margin-bottom: var(--space-1);
+}
+
+.metric-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  font-family: var(--font-heading);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--color-text);
+  line-height: 1.1;
+}
+
+.metric-unit {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.growth-encourage {
+  margin: 0 0 var(--space-6);
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+}
+
+.growth-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+/* 空状态：图标 + 说明 + 一个可点的行动按钮 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+}
+
+.empty-state-icon {
+  font-size: var(--text-2xl);
+  line-height: 1;
+  opacity: .8;
+}
+
+.empty-state-text {
+  margin: 0;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* 本周星星网格 */
+.stars-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  min-height: 96px;
+  align-content: flex-start;
+}
+
+.stars-grid .star {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--r-pill);
+  background: var(--palette-fff4d6, var(--color-primary-soft));
+  color: var(--palette-8a6d00, var(--color-highlight));
+  font-size: var(--text-lg);
+}
+
+.stars-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.stars-hint { opacity: .85; }
+
+/* 各科学习进度条 */
+.subject-progress { display: flex; flex-direction: column; gap: var(--space-4); }
+
+.subject-row { display: flex; flex-direction: column; gap: var(--space-2); }
+
+.subject-row-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.subject-row-score { color: var(--color-text-muted); font-weight: 600; }
+
+.subject-bar {
+  height: 8px;
+  border-radius: var(--r-pill);
+  background: var(--color-surface-alt);
+  overflow: hidden;
+}
+
+.subject-bar-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  background: linear-gradient(90deg, var(--color-primary), var(--color-primary-strong));
+  transition: width var(--dur-base) var(--ease-out);
+}
+
 /* ---------------------------- 响应式 ---------------------------- */
 @media (max-width: 1024px) {
   .right-sidebar { display: none; }

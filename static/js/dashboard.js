@@ -69,6 +69,8 @@ document.addEventListener('DOMContentLoaded', function() {
   updateGreeting();
   loadUserName();
   loadGrowth();
+  loadSubjectProgress();
+  loadTimeline();
   loadCaring();
 });
 
@@ -425,16 +427,21 @@ function renderGrowth(info) {
   setText('exam-major', stars + ' 颗');
   setText('exam-score', weekHours.toFixed(1) + ' 小时');
 
-  // 星星网格
+  // 星星网格：有星星时逐颗渲染，没有时保留带行动按钮的空状态
   var grid = document.getElementById('week-stars-grid');
   if (grid) {
     if (stars > 0) {
       var marks = [];
-      for (var i = 0; i < stars; i++) marks.push('⭐');
-      grid.textContent = marks.join(' ');
-      grid.classList.remove('empty-state-large');
-    } else {
-      grid.textContent = '还没有点亮星星，今天开始吧';
+      for (var i = 0; i < stars; i++) {
+        marks.push('<span class="star" aria-hidden="true">★</span>');
+      }
+      grid.innerHTML = marks.join('');
+    } else if (!grid.querySelector('.empty-state')) {
+      grid.innerHTML = '<div class="empty-state">'
+        + '<div class="empty-state-icon" aria-hidden="true">⭐</div>'
+        + '<p class="empty-state-text">还没有点亮星星，今天开始吧</p>'
+        + '<button class="btn-secondary btn-sm" type="button" data-section="tasks">去做一个小任务</button>'
+        + '</div>';
     }
   }
 
@@ -446,6 +453,88 @@ function renderGrowth(info) {
     else if (todayHours > 0) encourage.textContent = '今天学过了，给自己点个赞吧';
     else encourage.textContent = '每天来学一点，就很了不起啦';
   }
+}
+
+// 各科学习进度：数据来自「我的挑战」
+function loadSubjectProgress() {
+  var box = document.getElementById('subject-progress-list');
+  if (!box) return;
+
+  fetch('/api/challenges')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var payload = (data && data.data) || {};
+      var challenges = payload.challenges || [];
+      var active = challenges.find(function(c) { return c.id === payload.active_challenge_id; }) || challenges[0];
+      var subjects = (active && active.subjects) || [];
+      renderSubjectProgress(subjects);
+    })
+    .catch(function() { renderSubjectProgress([]); });
+}
+
+function renderSubjectProgress(subjects) {
+  var box = document.getElementById('subject-progress-list');
+  if (!box) return;
+
+  if (!subjects.length) {
+    box.innerHTML = '<div class="empty-state">'
+      + '<div class="empty-state-icon" aria-hidden="true">📚</div>'
+      + '<p class="empty-state-text">还没有科目数据</p>'
+      + '<button class="btn-secondary btn-sm" type="button" data-section="challenges">去我的挑战添加</button>'
+      + '</div>';
+    return;
+  }
+
+  box.innerHTML = subjects.map(function(s) {
+    var full = Number(s.full_score) || 100;
+    var score = Number(s.current_score) || 0;
+    var ratio = Math.max(0, Math.min(100, Math.round(score / full * 100)));
+    return '<div class="subject-row">'
+      + '<div class="subject-row-head">'
+      + '<span>' + escapeHtml(s.name || '学科') + '</span>'
+      + '<span class="subject-row-score">' + score + ' / ' + full + '</span>'
+      + '</div>'
+      + '<div class="subject-bar" role="progressbar" aria-valuenow="' + ratio + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + escapeHtml(s.name || '学科') + ' 进度">'
+      + '<div class="subject-bar-fill" style="width:' + ratio + '%"></div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+// 我的足迹：数据来自成长时间线
+function loadTimeline() {
+  var box = document.getElementById('timeline-list');
+  if (!box) return;
+
+  fetch('/api/timeline?limit=5')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var events = (data && data.events) || [];
+      renderTimeline(events);
+    })
+    .catch(function() { renderTimeline([]); });
+}
+
+function renderTimeline(events) {
+  var box = document.getElementById('timeline-list');
+  if (!box) return;
+
+  if (!events.length) {
+    box.innerHTML = '<div class="empty-state">'
+      + '<div class="empty-state-icon" aria-hidden="true">📅</div>'
+      + '<p class="empty-state-text">还没有记录，今天就是第一天</p>'
+      + '<button class="btn-secondary btn-sm" type="button" data-section="pomodoro">开始第一次学习</button>'
+      + '</div>';
+    return;
+  }
+
+  box.innerHTML = events.map(function(e) {
+    return '<div class="timeline-item">'
+      + '<div class="timeline-name">' + escapeHtml(e.title || e.summary || '记录') + '</div>'
+      + '<div class="timeline-badge">' + escapeHtml(e.type || '成长') + '</div>'
+      + '<div class="timeline-date">' + escapeHtml((e.date || '').slice(0, 10)) + '</div>'
+      + '</div>';
+  }).join('');
 }
 
 function setText(id, value) {
