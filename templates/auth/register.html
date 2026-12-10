@@ -6,24 +6,26 @@
     <meta name="theme-color" content="#5BBFAA">
     <title>注册 - StudyPal</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/css/tokens.css">
     <style>
         :root {
-            --mint: #5BBFAA;
-            --mint-light: #7DD4C2;
-            --mint-dark: #4AA894;
-            --mint-ghost: rgba(91, 191, 170, 0.15);
-            --coral: #FF8C69;
-            --sky: #6BAED6;
-            --dusk: #B39BC8;
-            --bg: #F4F8FA;
-            --bg-card: #FFFFFF;
-            --bg-soft: #E8F0F2;
-            --bg-mist: #EEF4F6;
-            --ink: #1E2A33;
-            --ink-light: #3D4F5C;
-            --ink-muted: #6B7E8D;
-            --ink-faint: #5F7280;
+            /* 品牌色统一取自设计令牌（tokens.css），此处只做页面内别名 */
+            --mint: var(--color-primary);
+            --mint-light: var(--color-primary-soft);
+            --mint-dark: var(--color-primary-strong);
+            --mint-ghost: var(--color-primary-soft);
+            --coral: var(--color-accent);
+            --sky: var(--palette-6baed6);
+            --dusk: var(--palette-b39bc8);
+            --bg: var(--color-bg);
+            --bg-card: var(--color-surface);
+            --bg-soft: var(--color-surface-alt);
+            --bg-mist: var(--color-surface-alt);
+            --ink: var(--color-text);
+            --ink-light: var(--color-text-muted);
+            --ink-muted: var(--color-text-muted);
+            --ink-faint: var(--color-text-muted);
             --border: rgba(91, 191, 170, 0.1);
             --border-light: rgba(91, 191, 170, 0.06);
             --shadow-card: 0 2px 8px rgba(30, 42, 51, 0.06), 0 8px 24px rgba(30, 42, 51, 0.08);

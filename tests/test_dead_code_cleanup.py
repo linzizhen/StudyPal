@@ -226,12 +226,22 @@ def test_dashboard_js_mounts_challenge_module():
 
 
 def test_challenge_css_vars_have_fallbacks():
-    """挑战样式引用的 CSS 变量必须带兜底值（variables.css 已删除）。"""
+    """挑战样式引用的 CSS 变量必须能在 tokens.css 中找到定义。
+
+    背景：早期 variables.css 被删除后，这里要求所有 var() 都带兜底值。
+    现在引入了 tokens.css 作为令牌唯一来源（并最先加载），因此判据升级为：
+    变量要么带兜底值，要么确实在 tokens.css 中定义。两者都不满足才算缺陷。
+    """
     with open(_path("static", "css", "challenge.css"), encoding="utf-8") as handle:
         css = handle.read()
+    with open(_path("static", "css", "tokens.css"), encoding="utf-8") as handle:
+        tokens = handle.read()
+    defined = set(re.findall(r"(--[\w-]+)\s*:", tokens))
+
     for match in re.finditer(r"var\((--[\w-]+)([^)]*)\)", css):
-        assert "," in match.group(2), (
-            f"var({match.group(1)}) 缺少兜底值，且定义它的 variables.css 已删除"
+        name, rest = match.group(1), match.group(2)
+        assert "," in rest or name in defined, (
+            f"var({name}) 既没有兜底值，也不在 tokens.css 中定义"
         )
 
 

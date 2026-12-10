@@ -95,7 +95,7 @@ StudyPal/
 │   ├── modules/                # achievements.py、task_manager.py、plan_generator.py、challenge_manager.py、timeline.py、daily_recommender.py
 │   └── utils/file_lock.py      # JSON 原子读写
 ├── static/
-│   ├── css/                    # dashboard.css、challenge.css、redesign.css、pages.css、polish.css
+│   ├── css/                    # tokens.css、refresh.css、dashboard.css、challenge.css、redesign.css、pages.css、polish.css
 │   ├── js/                     # api.js、dashboard.js、ui-enhance.js、interactions.js
 │   └── js/pages/challenges.js
 ├── templates/
@@ -129,7 +129,7 @@ pip install pytest
 python -m pytest tests/ -v
 ```
 
-22 个测试文件共 275 项用例，覆盖端点健康、认证安全、Token 签名、日记契约与回顾筛选、角色人设、产品方向、前端成长、记忆接线、主动关心（含冷却边界）、持久化、修改密码、界面可访问性、仪表盘标记、路由唯一性、JSON 原子写入、只读契约、AI 失败清理、部署配置、文档一致性与死链路清理；测试自动隔离并还原 `data/`。
+24 个测试文件共 294 项用例，覆盖端点健康、认证安全、Token 签名、多用户隔离、日记契约与回顾筛选、角色人设、产品方向、前端成长、记忆接线、主动关心（含冷却边界）、持久化、修改密码、界面可访问性与设计系统、仪表盘标记、路由唯一性、JSON 原子写入、只读契约、AI 失败清理、部署配置、文档一致性与死链路清理；测试自动隔离并还原 `data/`。
 
 提交规范见 [GITFLOW.md](GITFLOW.md)，贡献说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 

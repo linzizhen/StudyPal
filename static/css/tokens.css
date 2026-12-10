@@ -1,0 +1,211 @@
+/* ============================================================================
+   StudyPal 设计令牌（Design Tokens）
+   本文件必须最先加载；其它样式只能引用这里的令牌，不得写裸色值。
+   规格：docs/specs/2026-12-10-frontend-design-refresh-design.md
+
+   三层结构：
+     1. 基础层 —— 原始色板、字号阶、间距阶（只在本文件使用）
+     2. 语义层 —— 用途命名（primary / surface / text ...）
+     3. 组件层 —— 具体组件的尺寸与阴影
+   ============================================================================ */
+
+:root {
+  /* ==================== 1. 基础层 ==================== */
+  /* 色板 */
+  --blue-50:  #EFF6FF;
+  --blue-100: #DBEAFE;
+  --blue-500: #2563EB;
+  --blue-600: #1D4ED8;
+  --pink-500: #EC4899;
+  --amber-500: #F59E0B;
+  --green-700: #047857;
+  --red-600: #DC2626;
+  --slate-900: #0F172A;
+  --slate-600: #475569;
+  --slate-200: #E4ECFC;
+  --white: #FFFFFF;
+
+  /* 调色板：从既有样式中提取的全部色值（已规范化，低对比文字色提升到 AA）
+  --palette-047857: #047857;
+  --palette-0b7a6f: #0b7a6f;
+  --palette-0f2e2b: #0f2e2b;
+  --palette-0fb3a6: #0fb3a6;
+  --palette-14112a: #14112a;
+  --palette-181531: #181531;
+  --palette-1a1a1a: #1a1a1a;
+  --palette-1e2a33: #1e2a33;
+  --palette-1f1b33: #1f1b33;
+  --palette-2a2447: #2a2447;
+  --palette-2b6cb0: #2b6cb0;
+  --palette-2c4a45: #2c4a45;
+  --palette-2f7d0b: #2f7d0b;
+  --palette-333333: #333333;
+  --palette-35699e: #35699e;
+  --palette-374151: #374151;
+  --palette-389e0d: #389e0d;
+  --palette-3d4f5c: #3d4f5c;
+  --palette-4b5563: #4b5563;
+  --palette-4f4380: #4f4380;
+  --palette-526572: #526572;
+  --palette-595959: #595959;
+  --palette-5a736f: #5a736f;
+  --palette-5c4400: #5c4400;
+  --palette-5eead4: #5eead4;
+  --palette-666666: #666666;
+  --palette-6b6b6b: #6b6b6b;
+  --palette-6b7280: #6b7280;
+  --palette-767573: #767573;
+  --palette-7b7770: #7b7770;
+  --palette-8a6d00: #8a6d00;
+  --palette-8c6914: #8c6914;
+  --palette-93a8a4: #93a8a4;
+  --palette-95de64: #95de64;
+  --palette-9aa7b0: #9aa7b0;
+  --palette-9db2ae: #9db2ae;
+  --palette-a794e0: #a794e0;
+  --palette-b45309: #b45309;
+  --palette-bf3636: #bf3636;
+  --palette-bfb6dd: #bfb6dd;
+  --palette-c0a6a0: #c0a6a0;
+  --palette-c2185b: #c2185b;
+  --palette-c2410c: #c2410c;
+  --palette-c8160a: #c8160a;
+  --palette-c8bfff: #c8bfff;
+  --palette-cbd5d1: #cbd5d1;
+  --palette-ccfbf1: #ccfbf1;
+  --palette-cde6e0: #cde6e0;
+  --palette-cf1322: #cf1322;
+  --palette-d48806: #d48806;
+  --palette-d6f5ee: #d6f5ee;
+  --palette-d9d9d9: #d9d9d9;
+  --palette-dc2626: #dc2626;
+  --palette-dddddd: #dddddd;
+  --palette-e3f0ed: #e3f0ed;
+  --palette-e4f7f2: #e4f7f2;
+  --palette-e4f8f3: #e4f8f3;
+  --palette-e6eff1: #e6eff1;
+  --palette-e6f7e0: #e6f7e0;
+  --palette-e7e2ff: #e7e2ff;
+  --palette-e8e6e1: #e8e6e1;
+  --palette-e9f2f0: #e9f2f0;
+  --palette-ea580c: #ea580c;
+  --palette-eaf3fc: #eaf3fc;
+  --palette-eaf5fb: #eaf5fb;
+  --palette-eaf6ff: #eaf6ff;
+  --palette-eceff3: #eceff3;
+  --palette-ecfdf5: #ecfdf5;
+  --palette-eef4f6: #eef4f6;
+  --palette-eff7f5: #eff7f5;
+  --palette-f0f0f0: #f0f0f0;
+  --palette-f0fdfa: #f0fdfa;
+  --palette-f1f7fc: #f1f7fc;
+  --palette-f2e8ea: #f2e8ea;
+  --palette-f3faf8: #f3faf8;
+  --palette-f4f6f8: #f4f6f8;
+  --palette-f4f8fa: #f4f8fa;
+  --palette-f5222d: #f5222d;
+  --palette-f5f3ee: #f5f3ee;
+  --palette-f5f5f3: #f5f5f3;
+  --palette-f5f5f5: #f5f5f5;
+  --palette-f6fafb: #f6fafb;
+  --palette-f6fbfa: #f6fbfa;
+  --palette-f7fcfb: #f7fcfb;
+  --palette-f8f9fa: #f8f9fa;
+  --palette-f8f9fb: #f8f9fb;
+  --palette-f9fdfc: #f9fdfc;
+  --palette-fafaf8: #fafaf8;
+  --palette-fafafa: #fafafa;
+  --palette-fbbf24: #fbbf24;
+  --palette-fbfaf7: #fbfaf7;
+  --palette-fbfefd: #fbfefd;
+  --palette-fde68a: #fde68a;
+  --palette-fdecec: #fdecec;
+  --palette-fee2e2: #fee2e2;
+  --palette-fef3c7: #fef3c7;
+  --palette-ffedd5: #ffedd5;
+  --palette-ffefe8: #ffefe8;
+  --palette-fff1f0: #fff1f0;
+  --palette-fff1f4: #fff1f4;
+  --palette-fff4ee: #fff4ee;
+  --palette-fff7e6: #fff7e6;
+  --palette-fff7f9: #fff7f9;
+  --palette-fff8dc: #fff8dc;
+  --palette-fff8fa: #fff8fa;
+  --palette-fff9e6: #fff9e6;
+  --palette-fffaf0: #fffaf0;
+  --palette-fffbea: #fffbea;
+  --palette-ffffff: #ffffff;
+
+  /* 字号阶 */
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: 22px;
+  --text-2xl: 28px;
+
+  /* 间距阶 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  /* ==================== 2. 语义层 ==================== */
+  /* 颜色 */
+  --color-primary: var(--blue-500);
+  --color-primary-strong: var(--blue-600);
+  --color-primary-soft: var(--blue-100);
+  --color-accent: var(--pink-500);
+  --color-highlight: var(--amber-500);
+  --color-bg: var(--blue-50);
+  --color-surface: var(--white);
+  --color-surface-alt: var(--blue-50);
+  --color-text: var(--slate-900);
+  --color-text-muted: var(--slate-600);
+  --color-border: var(--slate-200);
+  --color-success: var(--green-700);
+  --color-danger: var(--red-600);
+  --color-focus: var(--blue-500);
+  --color-on-primary: var(--white);
+
+  /* 字体 */
+  --font-heading: 'Baloo 2', 'Noto Sans SC', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'Baloo 2', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --line-body: 1.6;
+  --line-heading: 1.25;
+
+  /* 动效 */
+  --dur-fast: 150ms;
+  --dur-base: 220ms;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+
+  /* ==================== 3. 组件层 ==================== */
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 26px;
+  --r-pill: 999px;
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, .06), 0 4px 12px rgba(15, 23, 42, .05);
+  --shadow-md: 0 8px 24px rgba(37, 99, 235, .12);
+
+  --card-radius: var(--r-md);
+  --card-shadow: var(--shadow-sm);
+  --card-padding: var(--space-6);
+  --btn-radius: var(--r-pill);
+  --btn-height: 44px;
+  --nav-item-height: 46px;
+  --touch-target: 44px;
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+}
+
+/* 动效降级：尊重系统的「减少动态效果」设置 */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+  }
+}
