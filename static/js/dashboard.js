@@ -1503,13 +1503,62 @@ function notifyStudyTime(minutes) {
 // ============================================================
 // 设置
 // ============================================================
+// 每日学习目标存后端档案（daily_goal_minutes，单位分钟）；
+// 番茄专注时长是纯前端偏好，存 localStorage。
+function loadSettings() {
+  fetch('/api/buddy/profile')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var user = (data && data.profile && data.profile.user) || {};
+      var hoursEl = document.getElementById('settings-hours-target');
+      if (hoursEl && user.daily_goal_minutes) {
+        hoursEl.value = (user.daily_goal_minutes / 60).toFixed(1).replace(/\.0$/, '');
+      }
+    })
+    .catch(function() {});
+
+  try {
+    var durationEl = document.getElementById('settings-pomo-duration');
+    var savedDuration = localStorage.getItem('pomoDuration');
+    if (durationEl && savedDuration) durationEl.value = savedDuration;
+  } catch (e) {}
+}
+
+function saveSettings() {
+  var hoursEl = document.getElementById('settings-hours-target');
+  var durationEl = document.getElementById('settings-pomo-duration');
+
+  var hours = hoursEl ? parseFloat(hoursEl.value) : NaN;
+  if (isNaN(hours) || hours <= 0) {
+    showToast('请填写有效的学习目标');
+    return;
+  }
+
+  fetch('/api/buddy/profile', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ daily_goal_minutes: Math.round(hours * 60) })
+  })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      if (!data || !data.success) {
+        showToast('保存失败，请稍后再试');
+        return;
+      }
+      if (durationEl) {
+        try { localStorage.setItem('pomoDuration', durationEl.value); } catch (e) {}
+      }
+      showToast('设置已保存');
+    })
+    .catch(function() { showToast('保存失败，网络异常'); });
+}
+
 function initSettings() {
   var saveBtn = document.getElementById('btn-save-settings');
   if (saveBtn) {
-    saveBtn.addEventListener('click', function() {
-      showToast('设置已保存！');
-    });
+    saveBtn.addEventListener('click', saveSettings);
   }
+  loadSettings();
 
   // 账户状态卡
   initAccountStatus();
