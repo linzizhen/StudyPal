@@ -20,10 +20,10 @@
 ### Added
 
 - **搭子人设链路接通**：6 个角色均获得完整人设提示词
-  - 新增 `get_chat_system_prompt()`，把角色定义、80 条口语化规则与专属风格合并为对话提示词
+  - 新增 `get_chat_system_prompt()`，把角色定义、99 条口语化规则与专属风格合并为对话提示词
   - 新增 `normalize_role_id()`，统一处理前端历史别名（`xuejie` → `senior`）
   - `/api/buddy/quick-chat` 改为使用完整人设，此前仅使用 2 句话的降级提示词且缺少 2 个角色
-- **回归测试套件**：新增 `tests/`，覆盖端点健康度、认证安全、日记契约、角色人设、产品方向与前端成长页
+- **回归测试套件**：新增 `tests/`（16 个文件、255 项用例），覆盖端点健康度、认证安全、日记契约、角色人设、产品方向、前端成长、记忆接线、主动关心、持久化、修改密码、界面可访问性、部署配置、文档一致性与死链路清理
 - **安全加固**
   - 密码哈希由无盐 SHA-256 改为 PBKDF2-HMAC-SHA256（20 万次迭代 + 随机盐），旧哈希在登录时自动升级
   - Token 由「只解析不校验」改为 HMAC-SHA256 签名校验，修复身份伪造漏洞
@@ -40,8 +40,10 @@
 
 - 修复 9 个返回 500 的端点
   - `routes/buddy.py` 的 3 个角色端点因 `get_buddy` 未在模块层导入而抛 NameError
-  - `routes/auth_routes.py` 与 `routes/buddy.py` 共 11 处装饰器顺序写反，导致 `@auth_required` 从未生效
+  - `src/routes/auth_routes.py` 与 `routes/buddy.py` 共 11 处装饰器顺序写反，导致 `@auth_required` 从未生效
   - `src/modules/daily_recommender.py` 调用了 `StudyTracker` 上不存在的 `get_today_subjects`
+- 修复 `POST /api/buddy/achievement` 不带 `sub_key` 时 500：`_get_random_message` 对 dict 模板调用 `random.choice`，抛 `KeyError`
+- 修复过度学习提醒无冷却：`overwork` 未登记在 `CARING_TYPES`，`_check_cooldown` 对它恒返回可触发，导致每次请求都重复推送
 - 修复 `POST /api/diary` 任何请求都 500：`add_entry` 签名与调用方关键字不匹配
 - 修复 `GET /api/insights/weekly-insight` 的写副作用：只读请求会经 AI 自动创建空会话
 - 修复情绪量表契约冲突：`EMOTION_LABELS` 此前被引用但未定义；`insights.py` 用 5 元素数组索引 10 档量表导致 `IndexError`
@@ -62,6 +64,7 @@
 - 重写 `README.md`：结构与 API 清单以代码为准（112 个 `/api/*` 端点、13 个预设模型、53 个成就、10 档情绪量表、两学段学科）
 - 重写 `PRODUCT.md`：技术栈改为事实描述（JSON 存储、非 JWT 的自制 Token、无支付流程），并如实标注 v3.0 的 SQLAlchemy 迁移已回退
 - `DESIGN_DOC.md` 保留为历史设计稿，顶部新增与当前实现的差异对照表
+- 修正文档与代码不符之处：`CONTRIBUTING.md` 的仓库名、分支指向、不存在的 CSS 文件与 LICENSE 链接；`GITFLOW.md` 的 pre-commit 配置现状；`PRODUCT.md` 的口语化规则条数（实为 99 条）与 AI 额度装饰器尚未挂载的说明
 
 ## [v3.1.0] - 2026-05-25
 
@@ -88,9 +91,9 @@
 ### Changed
 
 - 重构数据模型为 dataclass 格式
-- 新增数据库服务层（`src/db_service.py`）
+- 新增数据库服务层（`src/db_service.py`，已于后续提交删除）
 - 优化搭子系统支持用户自定义 AI 模型
-- 完善移动端样式（`static/css/mobile.css`）
+- 完善移动端样式（`static/css/mobile.css`，已于后续提交删除）
 
 ## [v3.0.0] - 2026-05-21
 
@@ -105,12 +108,12 @@
 - **6 种搭子性格系统**
   - 小豆（温柔陪伴型）
   - 阿燃（热血激励型）
-  - 学姐（学霸导师型）
-  - 小夜（深夜倾听型）
+  - 学姐（学霸导师型，现为「小老师」）
+  - 小夜（深夜倾听型，现为「安静倾听型」）
   - 戏精（幽默搞怪型）
   - 阿正（理性分析型）
 
-- **80 条口语化规则**
+- **99 条口语化规则**
   - 自然语言风格
   - 场景限定规则
   - 细节补充规则
@@ -127,8 +130,8 @@
 - 新增每日推荐页面
 - 三层记忆系统
 - 主动关心引擎
-- 32 个成就徽章与积分等级系统
-- 考研历程时间线
+- 32 个成就徽章与积分等级系统（现为 53 个）
+- 考研历程时间线（现为「成长时间线」）
 - 单页应用（SPA）架构
 
 ## [v1.0.0] - 2026-04-13
