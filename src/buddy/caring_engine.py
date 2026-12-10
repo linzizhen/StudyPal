@@ -57,6 +57,7 @@ class CaringEngine:
         "tough_time_support": {"cooldown_hours": 6, "priority": "high"},
         "sleep_reminder": {"cooldown_hours": 12, "priority": "normal"},
         "break_reminder": {"cooldown_hours": 2, "priority": "low"},
+        "overwork": {"cooldown_hours": 3, "priority": "normal"},
         "progress_check": {"cooldown_hours": 24, "priority": "low"},
         "no_diary_reminder": {"cooldown_hours": 24, "priority": "low"},
         # 第三轮新增关心类型
@@ -255,12 +256,20 @@ class CaringEngine:
         self._save_state()
 
     def _get_random_message(self, caring_type: str, sub_key: str = None) -> str:
-        """获取随机关心的消息"""
-        if caring_type == "achievement_celebration" and sub_key:
-            templates = self.MESSAGE_TEMPLATES.get("achievement_celebration", {})
-            return templates.get(sub_key, "恭喜你！太棒了！")
+        """获取随机关心的消息
 
+        achievement_celebration 的模板是 dict（按 sub_key 取值），其余是 list。
+        sub_key 缺省或不在表里时不能落到 random.choice，否则会对 dict 取
+        seq[3] 抛 KeyError。
+        """
         templates = self.MESSAGE_TEMPLATES.get(caring_type, [])
+
+        if isinstance(templates, dict):
+            if sub_key and sub_key in templates:
+                return templates[sub_key]
+            # 兜底：取第一条模板，保证总是返回可展示的文案
+            return next(iter(templates.values()), "恭喜你！太棒了！")
+
         if templates:
             return random.choice(templates)
         return "今天怎么样？"
@@ -338,7 +347,9 @@ class CaringEngine:
                 events.append(event)
                 self._set_cooldown("break_reminder")
 
-        # 7. 过度学习提醒（一天学习超过12小时）
+        # 7. 过度学习提醒（一天学习超过14小时）
+        #    必须登记在 CARING_TYPES，否则 _check_cooldown 对未知类型恒返回
+        #    True，每次请求都会重复推送同一条提醒。
         if self._check_cooldown("overwork"):
             event = self._check_overwork()
             if event:
