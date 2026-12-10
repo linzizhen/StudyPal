@@ -99,14 +99,14 @@
         <!-- 默认边栏：首页 -->
         <div class="rs-default" id="rs-default">
             <div class="card">
-                <div class="card-title">本周学习时长趋势</div>
+                <h2 class="card-title">本周学习时长趋势</h2>
                 <div class="chart-placeholder">
                     <div class="empty-chart"></div>
                 </div>
             </div>
 
             <div class="card">
-                <div class="card-title">今日待办</div>
+                <h2 class="card-title">今日待办</h2>
                 <div class="empty-state" id="rs-todo-list">暂无待办任务</div>
             </div>
 
@@ -132,13 +132,13 @@
         <!-- 我的成长边栏 -->
         <div class="rs-growth hidden" id="rs-growth">
             <div class="card">
-                <div class="card-title">连续打卡</div>
+                <h2 class="card-title">连续打卡</h2>
                 <div class="countdown-big" id="rs-countdown-days">0</div>
                 <div class="countdown-unit-big">天</div>
             </div>
 
             <div class="card">
-                <div class="card-title">本周小星星</div>
+                <h2 class="card-title">本周小星星</h2>
                 <div class="countdown-big" id="rs-week-stars">0</div>
                 <div class="countdown-unit-big">颗</div>
             </div>
@@ -151,7 +151,7 @@
             </div>
 
             <div class="card">
-                <div class="card-title">各科学习进度</div>
+                <h2 class="card-title">各科学习进度</h2>
                 <div class="empty-state" id="rs-exam-progress">暂无</div>
             </div>
         </div>
@@ -176,7 +176,7 @@
 
             <!-- 搭子的主动关心：由 /api/buddy/caring 填充，无内容时自动隐藏 -->
             <div class="card" id="caring-card" style="display: none;">
-                <div class="card-header-title">💬 搭子来找你啦</div>
+                <h2 class="card-header-title">💬 搭子来找你啦</h2>
                 <div id="caring-messages"></div>
             </div>
 
@@ -205,7 +205,7 @@
 
             <div class="card">
                 <div class="card-header">
-                    <span class="card-header-title">今日目标</span>
+                    <h2 class="card-header-title">今日目标</h2>
                     <span class="streak-badge" id="streak-badge">1天连续</span>
                 </div>
                 <div class="progress-bar">
@@ -255,7 +255,7 @@
 
             <div class="card growth-preview">
                 <div class="card-header">
-                    <span class="card-header-title">🌱 我的成长</span>
+                    <h2 class="card-header-title">🌱 我的成长</h2>
                     <button class="btn-text" data-section="growth">查看</button>
                 </div>
                 <div class="growth-stats">
@@ -283,7 +283,7 @@
             </div>
 
             <div class="card">
-                <div class="card-header-title">📋 今日待办</div>
+                <h2 class="card-header-title">📋 今日待办</h2>
                 <div class="todo-empty" id="dashboard-todo-list">今日任务都完成啦 🎉</div>
             </div>
         </div>
@@ -311,12 +311,12 @@
 
             <div class="two-column">
                 <div class="card">
-                    <div class="card-header-title">📋 各科学习进度</div>
+                    <h2 class="card-header-title">📋 各科学习进度</h2>
                     <div class="empty-state-large" id="subject-progress-list">暂无科目数据</div>
                 </div>
 
                 <div class="card">
-                    <div class="card-header-title">⭐ 本周小星星</div>
+                    <h2 class="card-header-title">⭐ 本周小星星</h2>
                     <div class="empty-state-large" id="week-stars-grid">还没有点亮星星，今天开始吧</div>
                     <div class="score-target">
                         <div id="week-stars-total">本周共 0 颗</div>
@@ -326,7 +326,7 @@
             </div>
 
             <div class="card">
-                <div class="card-header-title">📅 我的足迹</div>
+                <h2 class="card-header-title">📅 我的足迹</h2>
                 <div class="timeline-list" id="timeline-list">
                     <div class="timeline-item">
                         <div class="timeline-name">还没有记录，今天就是第一天</div>
@@ -386,7 +386,7 @@
                 <!-- 右：今日统计 + 记录 + 贴士 -->
                 <aside class="pomo-side">
                     <div class="card">
-                        <div class="card-header-title">今日专注</div>
+                        <h2 class="card-header-title">今日专注</h2>
                         <div class="pomo-stat-row">
                             <div class="pomo-stat">
                                 <div class="pomo-stat-value" id="pomo-stat-count">0</div>
@@ -404,7 +404,7 @@
                     </div>
 
                     <div class="card">
-                        <div class="card-header-title">今日完成记录</div>
+                        <h2 class="card-header-title">今日完成记录</h2>
                         <div class="empty-state" id="pomo-history">还没有完成记录，开始第一个番茄吧</div>
                     </div>
 
@@ -500,7 +500,7 @@
             </div>
 
             <div class="card">
-                <div class="card-header-title">📖 我的日记</div>
+                <h2 class="card-header-title">📖 我的日记</h2>
                 <div id="diary-list">
                     <div class="empty-state">还没有日记，写下今天的心情吧</div>
                 </div>
@@ -642,7 +642,7 @@
 
                     <!-- 2. 讲解模式选择 -->
                     <div class="card explain-mode-card">
-                        <div class="card-title">🎮 讲解模式</div>
+                        <h2 class="card-title">🎮 讲解模式</h2>
                         <div class="mode-list">
                             <label class="mode-item">
                                 <input type="radio" name="explain-mode" value="auto" checked>
@@ -670,7 +670,7 @@
 
                     <!-- 3. 快捷功能 -->
                     <div class="card quick-actions-card">
-                        <div class="card-title">🎯 快捷功能</div>
+                        <h2 class="card-title">🎯 快捷功能</h2>
                         <div class="quick-actions-grid">
                             <button class="quick-action-btn" data-prompt="请帮我讲解一个知识点" data-request-type="topic">
                                 <span class="qa-icon">📖</span>
@@ -693,7 +693,7 @@
 
                     <!-- 4. 我的搭子列表 -->
                     <div class="card my-buddies-card">
-                        <div class="card-title">👥 我的搭子</div>
+                        <h2 class="card-title">👥 我的搭子</h2>
                         <div class="my-buddies-list" id="buddy-roster">
                             <div class="my-buddy-item active" data-buddy="xiaodou">
                                 <div class="my-buddy-avatar" style="background:#FFD93D;">🌸</div>
@@ -743,7 +743,7 @@
 
                     <!-- 5. 今日统计 -->
                     <div class="card today-stats-card">
-                        <div class="card-title">📊 今日学习</div>
+                        <h2 class="card-title">📊 今日学习</h2>
                         <div class="stats-grid">
                             <div class="stat-item">
                                 <div class="stat-value" id="buddy-stat-hours">0h</div>
@@ -840,7 +840,7 @@
             </div>
 
             <div class="card">
-                <div class="card-header-title">📊 记忆统计</div>
+                <h2 class="card-header-title">📊 记忆统计</h2>
                 <div class="stats-row" id="memory-stats">
                     <div class="stat-card">
                         <div class="stat-icon">📌</div>
@@ -861,7 +861,7 @@
             </div>
 
             <div class="card">
-                <div class="card-header-title">🔍 翻一翻记忆</div>
+                <h2 class="card-header-title">🔍 翻一翻记忆</h2>
                 <div class="add-task-bar">
                     <input type="text" id="memory-search" class="task-input"
                            aria-label="搜索记忆关键词" placeholder="搜一个关键词，比如「数学」「考试」…">
@@ -871,7 +871,7 @@
             </div>
 
             <div class="card">
-                <div class="card-header-title">📖 搭子记得的事</div>
+                <h2 class="card-header-title">📖 搭子记得的事</h2>
                 <div id="memory-list">
                     <div class="empty-state">搭子还没记住什么，去和它聊聊天吧</div>
                 </div>
@@ -916,7 +916,7 @@
 
             <!-- 用户设置 -->
             <div class="card">
-                <div class="card-header-title">用户设置</div>
+                <h2 class="card-header-title">用户设置</h2>
                 <div class="settings-list">
                     <div class="setting-item">
                         <span>每日学习目标（小时）</span>
@@ -942,7 +942,7 @@
             <!-- 搭子设计器 -->
             <div class="card">
                 <div class="card-header">
-                    <span class="card-header-title">🎨 搭子设计器</span>
+                    <h2 class="card-header-title">🎨 搭子设计器</h2>
                     <button class="btn-primary btn-sm" id="btn-open-buddy-designer">+ 创建新搭子</button>
                 </div>
                 <div class="buddy-designer-list" id="buddy-designer-list">
@@ -999,7 +999,7 @@
 
             <!-- AI配置 -->
             <div class="card">
-                <div class="card-header-title">🤖 AI配置</div>
+                <h2 class="card-header-title">🤖 AI配置</h2>
                 <div class="ai-config-form">
                     <select id="ai-preset-select" style="display:none;" aria-hidden="true" aria-label="AI 预设（隐藏）" tabindex="-1">
                         <option value="">加载中…</option>
@@ -1026,7 +1026,7 @@
 
             <!-- 账户状态 -->
             <div class="card" id="account-status-card">
-                <div class="card-header-title">🔐 账户状态</div>
+                <h2 class="card-header-title">🔐 账户状态</h2>
                 <div class="account-status-row" id="account-status-row">
                     <div class="account-status-info">
                         <div class="account-username" id="account-username">未登录</div>
@@ -1062,7 +1062,7 @@
 
             <!-- 关于 -->
             <div class="card">
-                <div class="card-header-title">关于</div>
+                <h2 class="card-header-title">关于</h2>
                 <div class="about-info">
                     <div class="about-logo">StudyPal</div>
                     <div class="about-version">面向小学到初中的学习搭子</div>

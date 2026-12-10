@@ -70,7 +70,7 @@ body {
 .logo-title { font-weight: 800; color: var(--ink); }
 .logo-subtitle { color: var(--muted); font-weight: 600; }
 .user-avatar-img {
-  font-size: 18px;
+  font-size: 16px;
   width: 36px;
   height: 36px;
   line-height: 36px;
@@ -114,7 +114,7 @@ body {
 }
 .right-sidebar .card { padding: 16px; border-radius: var(--r-md); }
 .card-title {
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--muted);
   letter-spacing: .02em;
@@ -192,7 +192,7 @@ body {
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
-.page-title { gap: 12px; font-size: 22px; font-weight: 800; color: var(--ink); align-items: flex-start; }
+.page-title { gap: 12px; font-size: 20px; font-weight: 800; color: var(--ink); align-items: flex-start; }
 .title-icon {
   width: 44px;
   height: 44px;
@@ -201,13 +201,13 @@ body {
   justify-content: center;
   background: var(--brand-100);
   border-radius: 14px;
-  font-size: 22px;
+  font-size: 20px;
   flex-shrink: 0;
 }
 .title-stack { display: flex; flex-direction: column; gap: 3px; }
-.title-main { font-size: 22px; font-weight: 800; margin: 0; line-height: 1.2; color: var(--ink); }
-.title-sub { margin: 0; font-size: 13px; color: var(--muted); font-weight: 600; }
-.greeting { font-size: 26px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
+.title-main { font-size: 20px; font-weight: 800; margin: 0; line-height: 1.2; color: var(--ink); }
+.title-sub { margin: 0; font-size: 12px; color: var(--muted); font-weight: 600; }
+.greeting { font-size: 24px; font-weight: 800; color: var(--ink); letter-spacing: -.01em; }
 
 /* ---------------------------- 搜索 ---------------------------- */
 .search-box {
@@ -219,7 +219,7 @@ body {
   transition: border-color .15s ease, box-shadow .15s ease;
 }
 .search-box:focus-within { border-color: var(--brand-300); box-shadow: 0 0 0 4px rgba(20, 184, 166, .12); }
-.search-box input { font-size: 14.5px; color: var(--ink); }
+.search-box input { font-size: 14px; color: var(--ink); }
 .search-box input::placeholder { color: var(--muted); }
 .search-icon { opacity: .8; }
 
@@ -249,11 +249,11 @@ body {
   border-radius: 14px;
   display: flex; align-items: center; justify-content: center;
   background: var(--brand-100);
-  font-size: 23px;
+  font-size: 24px;
   margin: 0 0 12px;
 }
-.stat-value { font-size: 30px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
-.stat-label { font-size: 12.5px; color: var(--muted); font-weight: 700; margin-top: 2px; }
+.stat-value { font-size: 32px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.stat-label { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 
 /* ---------------------------- 快捷卡 ---------------------------- */
 .quick-actions { gap: 18px; margin-bottom: 22px; }
@@ -275,10 +275,10 @@ body {
   border-radius: 15px;
   display: flex; align-items: center; justify-content: center;
   background: var(--brand-50);
-  font-size: 25px;
+  font-size: 24px;
   margin-bottom: 12px;
 }
-.quick-title { font-size: 15px; font-weight: 800; color: var(--ink); }
+.quick-title { font-size: 14px; font-weight: 800; color: var(--ink); }
 .quick-desc { color: var(--muted); }
 .quick-arrow { color: var(--brand-600); font-weight: 800; }
 
@@ -353,14 +353,14 @@ input::placeholder, textarea::placeholder { color: var(--palette-93a8a4); }
   border-color: transparent;
 }
 .task-checkbox.checked::after { color: var(--palette-ffffff); }
-.task-text { font-size: 14.5px; color: var(--ink); }
+.task-text { font-size: 14px; color: var(--ink); }
 .task-delete { color: var(--muted); }
 
 /* ---------------------------- 日记 ---------------------------- */
 .diary-editor { padding: 22px; border-radius: var(--r-md); }
-.diary-title-input { font-size: 22px; font-weight: 800; color: var(--ink); }
+.diary-title-input { font-size: 20px; font-weight: 800; color: var(--ink); }
 .diary-title-input::placeholder { font-weight: 700; color: var(--palette-9db2ae); }
-.diary-content { font-size: 15px; color: var(--ink-2); border-bottom: 1.5px dashed var(--line-2); }
+.diary-content { font-size: 14px; color: var(--ink-2); border-bottom: 1.5px dashed var(--line-2); }
 .mood-btn.selected {
   background: var(--brand-100);
   box-shadow: 0 0 0 2px var(--brand-300);
@@ -521,7 +521,7 @@ input::placeholder, textarea::placeholder { color: var(--palette-93a8a4); }
   stroke: var(--brand-600);
   filter: drop-shadow(0 4px 10px rgba(13, 148, 136, .35));
 }
-.pomo-time { font-size: 56px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
+.pomo-time { font-size: 40px; font-weight: 800; color: var(--ink); letter-spacing: -.02em; }
 .pomo-status { font-size: 14px; font-weight: 700; color: var(--muted); margin-top: 4px; }
 
 .pomo-presets { display: flex; gap: 10px; margin: 8px 0 18px; }
@@ -531,7 +531,7 @@ input::placeholder, textarea::placeholder { color: var(--palette-93a8a4); }
   color: var(--ink-2);
   border-radius: var(--r-pill);
   padding: 8px 18px;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
   cursor: pointer;
   transition: background .15s ease, color .15s ease, border-color .15s ease;
@@ -547,7 +547,7 @@ input::placeholder, textarea::placeholder { color: var(--palette-93a8a4); }
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 13px;
+  font-size: 12px;
   color: var(--muted);
   font-weight: 600;
 }
@@ -566,16 +566,16 @@ input::placeholder, textarea::placeholder { color: var(--palette-93a8a4); }
 .pomo-stat-value { font-size: 24px; font-weight: 800; color: var(--brand-900); }
 .pomo-stat-label { font-size: 12px; color: var(--muted); font-weight: 700; margin-top: 2px; }
 .pomo-tip-card { display: flex; gap: 12px; align-items: flex-start; background: var(--brand-50); border-color: var(--brand-100); }
-.pomo-tip-icon { font-size: 22px; }
+.pomo-tip-icon { font-size: 20px; }
 .pomo-tip-title { font-weight: 800; color: var(--ink); margin-bottom: 4px; }
-.pomo-tip-text { font-size: 13px; color: var(--ink-2); line-height: 1.6; }
+.pomo-tip-text { font-size: 12px; color: var(--ink-2); line-height: 1.6; }
 
 /* ---------------------------- 响应式 ---------------------------- */
 @media (max-width: 1200px) {
   .pomo-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 768px) {
-  .pomo-time { font-size: 44px; }
+  .pomo-time { font-size: 40px; }
   .pomo-ring { width: 210px; height: 210px; }
 }
 

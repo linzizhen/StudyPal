@@ -136,13 +136,19 @@
   --palette-fffbea: #fffbea;
   --palette-ffffff: #ffffff;
 
-  /* 字号阶 */
-  --text-xs: 12px;
-  --text-sm: 14px;
-  --text-md: 16px;
-  --text-lg: 18px;
-  --text-xl: 22px;
-  --text-2xl: 28px;
+  /* 字号阶：全项目唯一允许的字号集合（7 档，约 1.25 比例）
+     规范：正文最小 14px，正文基准 16px；不得出现 12.5px 这类半像素值。
+     见 docs/specs/2026-12-10-frontend-design-refresh-design.md */
+  --text-xs: 12px;    /* 仅限图标内数字、角标等非正文场景 */
+  --text-sm: 14px;    /* 说明文字下限 */
+  --text-md: 16px;    /* 正文基准 */
+  --text-lg: 20px;    /* 卡片标题 */
+  --text-xl: 24px;    /* 页面标题 */
+  --text-2xl: 32px;   /* 大标题 */
+  --text-3xl: 40px;   /* 主视觉数字 */
+
+  /* 字号阶的数值序列，供测试校验"字号必须来自阶梯" */
+  --text-scale: var(--text-xs) var(--text-sm) var(--text-md) var(--text-lg) var(--text-xl) var(--text-2xl) var(--text-3xl);
 
   /* 间距阶 */
   --space-1: 4px;
