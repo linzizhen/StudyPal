@@ -72,6 +72,7 @@ document.addEventListener('DOMContentLoaded', function() {
   loadDashboardOverview();
   loadStatistics();
   loadPomodoroStats();
+  loadBuddyPageStats();
   loadSubjectProgress();
   loadTimeline();
   loadCaring();
@@ -664,6 +665,30 @@ function loadPomodoroStats() {
       setText('pomo-stat-count', sessions);
       setText('pomo-stat-min', Math.round(todayHours * 60));
       setText('pomo-stat-streak', s.streak_days || 0);
+    })
+    .catch(function() {});
+}
+
+// 搭子页状态：等级、亲密度、今日陪伴时长
+function loadBuddyPageStats() {
+  fetch('/api/buddy/role/level')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var level = (data && data.level) || {};
+      var lv = level.level || 1;
+      var progress = level.progress || 0;
+      setText('profile-level', lv);
+      setText('intimacy-level', lv);
+      var fill = document.getElementById('buddy-intimacy-fill');
+      if (fill) fill.style.width = progress + '%';
+    })
+    .catch(function() {});
+
+  fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      setText('buddy-stat-hours', (s.today_hours || 0).toFixed(1) + 'h');
     })
     .catch(function() {});
 }
