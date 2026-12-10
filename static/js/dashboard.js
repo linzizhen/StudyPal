@@ -71,6 +71,7 @@ document.addEventListener('DOMContentLoaded', function() {
   loadGrowth();
   loadDashboardOverview();
   loadStatistics();
+  loadPomodoroStats();
   loadSubjectProgress();
   loadTimeline();
   loadCaring();
@@ -648,6 +649,23 @@ function loadStatistics() {
     setText('g-task-pct', taskPct + '%');
     setText('g-task-sub', tasks.completed + ' / ' + tasks.total + ' 项');
   });
+}
+
+// 番茄钟页：今日番茄数、累计次数、累计分钟、连续天数与最近记录
+function loadPomodoroStats() {
+  fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      var sessions = s.total_sessions || 0;
+      var todayHours = s.today_hours || 0;
+
+      setText('pomo-today-count', '今日 ' + Math.round(todayHours * 60 / 25) + ' 个番茄');
+      setText('pomo-stat-count', sessions);
+      setText('pomo-stat-min', Math.round(todayHours * 60));
+      setText('pomo-stat-streak', s.streak_days || 0);
+    })
+    .catch(function() {});
 }
 
 // 环形进度：r=52，周长 2πr
