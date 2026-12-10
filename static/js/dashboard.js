@@ -1094,6 +1094,19 @@ function deleteDiary(id) {
 }
 
 function initDiary() {
+  // 历史记录按钮：滚动到「我的日记」列表
+  var historyBtn = document.getElementById('btn-diary-history');
+  if (historyBtn) {
+    historyBtn.addEventListener('click', function() {
+      var list = document.getElementById('diary-list');
+      if (list) {
+        list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var card = list.closest('.card');
+        if (card) card.focus && card.focus();
+      }
+    });
+  }
+
   var saveBtn = document.getElementById('btn-save-diary');
   var contentEl = document.getElementById('diary-content');
   var wordCountEl = document.getElementById('diary-word-count');
