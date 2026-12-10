@@ -6,8 +6,19 @@
 
 ## [Unreleased]
 
+### Added
+
+- **设计令牌体系**：新增 `static/css/tokens.css`（基础色板 / 语义色 / 组件令牌三层），
+  全部 CSS 的颜色改为引用令牌，低对比文字色提升到 WCAG AA
+- **统一视觉层**：新增 `static/css/refresh.css`，按 Claymorphism 方向统一卡片、按钮、
+  表单、导航、聊天气泡，并补齐触控目标、焦点可见与动效降级
+- 新增 `tests/test_design_system.py`：强制「颜色只来自令牌」、语义色对比度 ≥ 4.5:1、
+  令牌最先加载、减少动效与焦点可见
+- 前端视觉重构设计规格：`docs/specs/2026-12-10-frontend-design-refresh-design.md`
+
 ### Fixed
 
+- 修复登录页、注册页、挑战页与日记页去掉焦点样式（`outline: none`）却没有替代的问题
 - 修复匿名请求可读写他人账号：`/api/buddy/quick-chat` 缺少 `@auth_optional`，未登录时回退到
   `users.json` 的第一个用户；`routes/ai_model.py` 的游客分支同样直接返回第一个用户，
   未登录也能改写真实账号的模型配置。现在游客使用环境默认配置，模型配置接口要求登录
@@ -32,7 +43,7 @@
 - 新增 `SECURITY.md`：认证授权、多用户隔离原则、密钥保护、已修复问题与残留风险
 - 新增 `DATA_AND_STORAGE.md`：数据文件清单、原子读写契约、关键数据结构与生命周期
 - 新增 `PERFORMANCE.md`：启动耗时、端点延迟、资产体积、代码规模与瓶颈分析
-- 端点数量随重复注册清理由 112 更新为 110；测试规模更新为 22 个文件、275 项用例
+- 端点数量随重复注册清理由 112 更新为 110；测试规模更新为 24 个文件、294 项用例
 
 ### Changed
 
