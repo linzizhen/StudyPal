@@ -334,14 +334,27 @@ def test_data_containers_are_rendered_by_js():
 
 
 def test_empty_states_offer_an_action():
-    """空状态必须给出可点的下一步，而不是只有一句占位文字。"""
+    """空状态必须给出可点的下一步，而不是只有一句占位文字。
+
+    页面级空状态（模板内静态渲染的）统一检查；
+    动态渲染的空状态由 test_data_containers_are_rendered_by_js 与
+    test_inline_empty_states_offer_an_action 覆盖。
+    """
     html = _read(DASHBOARD)
-    # 取成长页区块
-    section = html.split('id="section-growth"')[1].split('id="section-pomodoro"')[0]
-    empties = re.findall(r'<div class="empty-state">(.*?)</div>\s*</div>', section, re.S)
-    assert empties, "成长页没有空状态容器"
-    for block in empties:
-        assert "<button" in block, f"空状态缺少行动按钮：{block[:80]}"
+    blocks = re.findall(r'<div class="empty-state">(.*?)</div>\s*</div>', html, re.S)
+    assert blocks, "模板里没有任何空状态"
+    offenders = [b[:80] for b in blocks if "<button" not in b]
+    assert not offenders, f"空状态缺少行动按钮：{offenders}"
+
+
+def test_inline_empty_states_offer_an_action():
+    """JS 里拼出来的空状态同样必须带按钮。"""
+    js = _read(os.path.join(PROJECT_ROOT, "static", "js", "dashboard.js"))
+    blocks = re.findall(r"'<div class=\"empty-state\">'(.*?)'</div>'", js, re.S)
+    assert blocks, "JS 中没有空状态模板"
+    offenders = [b[:80] for b in blocks if "<button" not in b]
+    assert not offenders, f"JS 空状态缺少行动按钮：{offenders}"
+
 
 
 

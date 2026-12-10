@@ -484,7 +484,11 @@
                 <button class="filter-tab" data-filter="completed">已完成</button>
             </div>
             <div class="task-list" id="task-list">
-                <div class="empty-state">暂无任务</div>
+                <div class="empty-state">
+                    <div class="empty-state-icon" aria-hidden="true">✅</div>
+                    <p class="empty-state-text">暂无任务</p>
+                    <button class="btn-secondary btn-sm" type="button" id="btn-empty-add-task">写下一个待办</button>
+                </div>
             </div>
         </div>
 
@@ -538,7 +542,11 @@
             <div class="card">
                 <h2 class="card-header-title">📖 我的日记</h2>
                 <div id="diary-list">
-                    <div class="empty-state">还没有日记，写下今天的心情吧</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">📝</div>
+                        <p class="empty-state-text">还没有日记，写下今天的心情吧</p>
+                        <button class="btn-secondary btn-sm" type="button" id="btn-empty-write-diary">写今天的第一篇</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -909,7 +917,11 @@
             <div class="card">
                 <h2 class="card-header-title">📖 搭子记得的事</h2>
                 <div id="memory-list">
-                    <div class="empty-state">搭子还没记住什么，去和它聊聊天吧</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">🧠</div>
+                        <p class="empty-state-text">搭子还没记住什么，去和它聊聊天吧</p>
+                        <button class="btn-secondary btn-sm" type="button" data-section="buddy">去和搭子聊天</button>
+                    </div>
                 </div>
             </div>
         </div>

@@ -172,7 +172,11 @@ function renderMemoryList(items) {
   if (!box) return;
 
   if (!items.length) {
-    box.innerHTML = '<div class="empty-state">还没找到相关的记忆</div>';
+    box.innerHTML = '<div class="empty-state">'
+      + '<div class="empty-state-icon" aria-hidden="true">🧠</div>'
+      + '<p class="empty-state-text">还没找到相关的记忆</p>'
+      + '<button class="btn-secondary btn-sm" type="button" data-section="buddy">去和搭子聊聊天</button>'
+      + '</div>';
     return;
   }
 
@@ -798,6 +802,11 @@ function initTasks() {
     });
   }
 
+  // 空状态的行动按钮：把焦点交给输入框，减少一步
+  var emptyAddBtn = document.getElementById('btn-empty-add-task');
+  if (emptyAddBtn && input) {
+    emptyAddBtn.addEventListener('click', function() { input.focus(); });
+  }
   tabs.forEach(function(tab) {
     tab.addEventListener('click', function() {
       tabs.forEach(function(t) { t.classList.remove('active'); });
@@ -830,7 +839,18 @@ function loadDiary() {
     var box = document.getElementById('diary-list');
     if (!box) return;
     if (!_diaryEntries.length) {
-      box.innerHTML = '<div class="empty-state">还没有日记，写下今天的心情吧</div>';
+      box.innerHTML = '<div class="empty-state">'
+        + '<div class="empty-state-icon" aria-hidden="true">📝</div>'
+        + '<p class="empty-state-text">还没有日记，写下今天的心情吧</p>'
+        + '<button class="btn-secondary btn-sm" type="button" id="btn-empty-write-diary">写今天的第一篇</button>'
+        + '</div>';
+      var writeBtn = document.getElementById('btn-empty-write-diary');
+      if (writeBtn) {
+        writeBtn.addEventListener('click', function() {
+          var content = document.getElementById('diary-content');
+          if (content) content.focus();
+        });
+      }
       return;
     }
     box.innerHTML = _diaryEntries.map(function(e) {
