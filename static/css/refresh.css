@@ -466,6 +466,16 @@ textarea:focus-visible,
   transition: width var(--dur-base) var(--ease-out);
 }
 
+/* 搭子列表头像：用姓名首字代替 emoji 头像 */
+.my-buddy-avatar {
+  font-family: var(--font-heading);
+  font-size: var(--text-md);
+  font-weight: 700;
+  color: var(--color-text);
+  border: 2px solid var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
 /* ---------------------------- 响应式 ---------------------------- */
 @media (max-width: 1024px) {
   .right-sidebar { display: none; }
