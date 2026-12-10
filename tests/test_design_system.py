@@ -162,3 +162,148 @@ def test_focus_is_visible():
             if "focus-visible" not in window and "box-shadow" not in window:
                 offenders.append(f"{name}: {match.group(0)} 附近没有替代焦点样式")
     assert not offenders, "\n".join(offenders)
+
+
+# ==================== 4. 字号阶梯 ====================
+
+FONT_SIZE_SCALE = {"12px", "14px", "16px", "20px", "24px", "32px", "40px"}
+
+FONT_SIZE = re.compile(r"font-size:\s*([^;]+);")
+
+
+def _font_sizes_outside_tokens():
+    """收集 tokens.css 之外所有字号声明。"""
+    found = []
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css") or name == "tokens.css":
+            continue
+        for lineno, line in enumerate(_read(os.path.join(CSS_DIR, name)).splitlines(), start=1):
+            for match in FONT_SIZE.finditer(line):
+                found.append((name, lineno, match.group(1).strip()))
+    return found
+
+
+def test_font_sizes_come_from_the_scale():
+    """每个字号都必须来自 7 档阶梯（不允许 12.5px、13px、72px 之类的散值）。
+
+    允许两种写法：阶梯内的字面量，或引用 --text-* 令牌。
+    """
+    allowed_tokens = {"var(--text-xs)", "var(--text-sm)", "var(--text-md)",
+                      "var(--text-lg)", "var(--text-xl)", "var(--text-2xl)",
+                      "var(--text-3xl)"}
+
+    offenders = []
+    for name, lineno, value in _font_sizes_outside_tokens():
+        base = value.replace(" !important", "").strip()
+        if base in FONT_SIZE_SCALE or base in allowed_tokens:
+            continue
+        offenders.append(f"{name}:{lineno}: {value}")
+    assert not offenders, (
+        "以下字号不在阶梯内：\n  " + "\n  ".join(offenders)
+    )
+
+
+def test_no_half_pixel_font_sizes():
+    """明确禁止半像素字号（12.5px / 13.5px / 14.5px）。"""
+    offenders = [
+        f"{name}:{lineno}: {value}"
+        for name, lineno, value in _font_sizes_outside_tokens()
+        if re.match(r"^\d+\.\d+px", value)
+    ]
+    assert not offenders, "存在半像素字号：\n  " + "\n  ".join(offenders)
+
+
+def test_tokens_define_the_scale():
+    """tokens.css 必须定义完整的字号阶梯。"""
+    tokens = _token_map(_read(TOKENS_FILE))
+    for name in ("--text-xs", "--text-sm", "--text-md", "--text-lg",
+                 "--text-xl", "--text-2xl", "--text-3xl"):
+        assert name in tokens, f"tokens.css 缺少 {name}"
+
+
+# ==================== 5. 标题语义 ====================
+
+HEADING_TAGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+
+
+def test_card_titles_use_heading_semantics():
+    """卡片标题必须有语义标签，而不是纯 div（屏幕阅读器要能按标题导航）。
+
+    允许的写法：标题元素本身（如 <h2 class="card-title">），
+    或 div 上带 role="heading" + aria-level。
+    """
+    html = _read(DASHBOARD)
+    offenders = []
+    for match in re.finditer(r'<(div|span|p)[^>]*class="[^"]*\b(card-title|card-header-title)\b[^"]*"[^>]*>', html):
+        tag = match.group(0)
+        if 'role="heading"' in tag:
+            continue
+        offenders.append(tag[:100])
+    assert not offenders, (
+        "以下卡片标题缺少语义（应使用标题标签或 role=\"heading\"）：\n  "
+        + "\n  ".join(offenders)
+    )
+
+
+# ==================== 6. 间距栅格与断点 ====================
+
+# 规格：docs/specs/2026-12-10-layout-grid-refresh-design.md
+SPACING_PROP = re.compile(r"\b(?:padding|margin|gap)(?:-[a-z]+)?:\s*([^;]+);")
+ALLOWED_BREAKPOINTS = {375, 768, 1024, 1440}
+BREAKPOINT_TOLERANCE = 1
+
+
+def _spacing_px_values():
+    """收集 padding/margin/gap 声明中的 px 字面量。"""
+    found = []
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css") or name == "tokens.css":
+            continue
+        for lineno, line in enumerate(_read(os.path.join(CSS_DIR, name)).splitlines(), start=1):
+            for match in SPACING_PROP.finditer(line):
+                for part in match.group(1).split():
+                    if re.fullmatch(r"\d+(?:\.\d+)?px", part):
+                        found.append((name, lineno, part))
+    return found
+
+
+def test_spacing_sits_on_4px_grid():
+    """间距字面量必须是 4 的倍数（规格第 5 节）。"""
+    offenders = [
+        f"{name}:{lineno}: {value}"
+        for name, lineno, value in _spacing_px_values()
+        if float(value[:-2]) % 4 != 0
+    ]
+    assert not offenders, (
+        "以下间距不在 4px 栅格上：\n  " + "\n  ".join(offenders[:40])
+    )
+
+
+def test_breakpoints_are_from_the_fixed_set():
+    """媒体查询断点只允许 375 / 768 / 1024 / 1440（±1）。"""
+    widths = set()
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css"):
+            continue
+        for match in re.finditer(r"@media[^{]*?(\d+)px", _read(os.path.join(CSS_DIR, name))):
+            widths.add(int(match.group(1)))
+
+    offenders = sorted(
+        w for w in widths
+        if not any(abs(w - allowed) <= BREAKPOINT_TOLERANCE for allowed in ALLOWED_BREAKPOINTS)
+    )
+    assert not offenders, f"出现了非约定断点：{offenders}（允许 {sorted(ALLOWED_BREAKPOINTS)}）"
+
+
+def test_spacing_tokens_exist():
+    """tokens.css 必须定义完整的间距与密度令牌。"""
+    tokens = _token_map(_read(TOKENS_FILE))
+    required = [
+        "--space-1", "--space-2", "--space-3", "--space-4", "--space-5",
+        "--space-6", "--space-8", "--space-12",
+        "--card-padding", "--card-padding-compact", "--stack-gap", "--section-gap",
+    ]
+    missing = [name for name in required if name not in tokens]
+    assert not missing, f"tokens.css 缺少：{missing}"
+
+
