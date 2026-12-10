@@ -44,6 +44,7 @@ def get_buddy_status():
 
 
 @buddy_bp.route('/chat', methods=['POST'])
+@auth_optional
 def buddy_chat():
     """搭子对话（无需登录，用用户配置或默认配置）"""
     user = get_current_user()
@@ -56,10 +57,12 @@ def buddy_chat():
         return jsonify({'success': False, 'error': '消息不能为空'}), 400
 
     buddy = get_user_buddy()
-    # 已登录则增加 AI 调用计数（轻量防护）
-    if user is not None and hasattr(user, 'increment_ai_calls'):
+    # 已登录则增加 AI 调用计数。get_current_user() 返回的是 dict（不是用户对象），
+    # 因此要调用 AuthService 上的同名方法，而不是对 dict 做 hasattr 判断。
+    if user is not None:
         try:
-            user.increment_ai_calls()
+            from src.auth.auth import AuthService
+            AuthService.increment_ai_calls(user.get('id'))
         except Exception:
             pass
 
@@ -87,6 +90,7 @@ def buddy_chat():
 
 
 @buddy_bp.route('/quick-chat', methods=['POST'])
+@auth_optional
 def buddy_quick_chat():
     """搭子轻量聊天（无需登录），读取当前用户已配置的 AI 模型。
 
@@ -96,17 +100,10 @@ def buddy_quick_chat():
     from src.ai.ai_helper import build_ai_from_user
     from src.buddy.buddy_roles import BUDDY_ROLES
     from src.ai.prompt_templates import get_chat_system_prompt, normalize_role_id
-    from src.auth.auth import _load_users
 
     user = get_current_user()
-    # 无登录时 fallback 到 users.json 第一个用户，确保能读到其 AI 配置
-    if not user:
-        try:
-            users = _load_users() or {}
-            if users:
-                user = next(iter(users.values()))
-        except Exception:
-            user = None
+    # 未登录时 user 为 None：build_ai_from_user(None) 使用环境默认模型，
+    # 绝不回退到 users.json 里的某个账号，否则游客会用到别人的密钥与配置。
     data = request.json or {}
     # 前端可能传 xuejie 等别名，统一归一化到权威角色 id
     buddy_id = normalize_role_id(data.get('buddy_id'))

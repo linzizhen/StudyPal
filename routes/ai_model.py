@@ -8,8 +8,7 @@ StudyPal AI 模型配置路由
 
 from flask import Blueprint, jsonify, request, g
 from config import MODELS_CONFIG, DEFAULT_MODEL_KEY
-from src.auth.auth import AuthService, _load_users
-import time
+from src.auth.auth import AuthService
 
 ai_model_bp = Blueprint('ai_model', __name__, url_prefix='/api/ai-model')
 
@@ -28,28 +27,19 @@ def _get_current_user():
     return AuthService.get_user_by_id(user_id)
 
 
-def _get_or_create_guest_user():
-    """获取或创建游客用户（用于无登录保存）"""
-    from src.auth.auth import _load_users, _save_users
-    users = _load_users()
-    if users:
-        for user in users.values():
-            return user
-    import uuid
-    guest = {
-        'id': int(time.time()),
-        'email': 'local_guest@study',
-        'password_hash': '',
-        'nickname': '游客',
-        'token': '',
-        'ai_model_key': None,
-        'ai_custom_config': None,
-        'created_at': time.strftime('%Y-%m-%d %H:%M:%S'),
-        'ai_calls': 0
-    }
-    users['local_guest@study'] = guest
-    _save_users(users)
-    return guest
+def _require_user():
+    """需要登录的接口：未登录返回 401。
+
+    这里不再"回退到第一个用户"或创建共享游客账号：
+    多用户部署下那等于让匿名请求读取/改写别人的模型配置与密钥。
+    """
+    user = _get_current_user()
+    if not user:
+        return None, (jsonify({
+            "success": False,
+            "error": "请先登录后再配置 AI 模型"
+        }), 401)
+    return user, None
 
 
 # ---------- 路由定义 ----------
@@ -73,16 +63,12 @@ def get_preset_models():
 
 @ai_model_bp.route('/current', methods=['GET'])
 def get_current_model():
-    """获取用户当前使用的模型配置（未登录时返回第一个用户的）"""
+    """获取当前用户的模型配置。
+
+    未登录时只返回默认预设（不回退到任何已有账号），避免泄露他人配置。
+    自定义配置只返回掩码后的密钥。
+    """
     user = _get_current_user()
-    if not user:
-        users = _load_users()
-        if users:
-            for u in users.values():
-                user = u
-                break
-        if not user:
-            return jsonify({"success": True, "mode": "preset", "model_key": DEFAULT_MODEL_KEY}), 200
 
     if user and user.get('ai_custom_config'):
         return jsonify({
@@ -97,7 +83,7 @@ def get_current_model():
             "model_key": user.get('ai_model_key')
         })
 
-    model_key = user.get('ai_model_key') if user else None or DEFAULT_MODEL_KEY
+    model_key = (user.get('ai_model_key') if user else None) or DEFAULT_MODEL_KEY
     config = MODELS_CONFIG.get(model_key, MODELS_CONFIG.get(DEFAULT_MODEL_KEY, {}))
 
     return jsonify({
@@ -115,10 +101,10 @@ def get_current_model():
 
 @ai_model_bp.route('/preset', methods=['POST'])
 def set_preset_model():
-    """切换到预设模型（未登录时写入游客用户）"""
-    user = _get_current_user()
-    if not user:
-        user = _get_or_create_guest_user()
+    """切换到预设模型（需登录）"""
+    user, error = _require_user()
+    if error:
+        return error
 
     data = request.json or {}
     model_key = data.get("model_key", "")
@@ -141,10 +127,10 @@ def set_preset_model():
 
 @ai_model_bp.route('/custom', methods=['POST'])
 def set_custom_model():
-    """保存用户自定义模型配置（未登录时写入游客用户）"""
-    user = _get_current_user()
-    if not user:
-        user = _get_or_create_guest_user()
+    """保存用户自定义模型配置（需登录）"""
+    user, error = _require_user()
+    if error:
+        return error
 
     data = request.json or {}
 
@@ -196,10 +182,10 @@ def set_custom_model():
 
 @ai_model_bp.route('/custom', methods=['DELETE'])
 def delete_custom_model():
-    """删除用户自定义模型配置"""
-    user = _get_current_user()
-    if not user:
-        user = _get_or_create_guest_user()
+    """删除用户自定义模型配置（需登录）"""
+    user, error = _require_user()
+    if error:
+        return error
 
     AuthService.update_user(user['id'], {
         'ai_custom_config': None,
