@@ -76,11 +76,14 @@ StudyPal/
 │   ├── study.py                # 学习计时与统计
 │   ├── tasks.py                # 任务管理
 │   ├── plans.py                # 学习计划
-│   ├── achievements.py
+│   ├── achievements.py         # 成就
 │   ├── challenges.py           # 我的挑战（小学/初中）
 │   ├── timeline.py             # 成长时间线
 │   ├── insights.py             # 周记 / 月报 / 洞察
-│   └── recommend.py            # 每日推荐  ← 对应 src/modules/daily_recommender.py
+│   ├── recommend.py            # 每日推荐  ← 对应 src/modules/daily_recommender.py
+│   ├── home.py / user.py        # 首页与用户设置
+│   ├── ai_model.py             # AI 模型配置
+│   └── utils.py                # 路由层公共工具
 ├── src/
 │   ├── ai/                     # ai_helper.py、prompt_templates.py
 │   ├── auth/auth.py            # Token 签名、密码哈希
@@ -89,7 +92,7 @@ StudyPal/
 │   ├── core/                   # buddy.py（门面）、timer.py
 │   ├── diary/diary.py
 │   ├── study/study_tracker.py
-│   ├── modules/                # achievements.py、task_manager.py、plan_generator.py、challenge_manager.py、timeline.py
+│   ├── modules/                # achievements.py、task_manager.py、plan_generator.py、challenge_manager.py、timeline.py、daily_recommender.py
 │   └── utils/file_lock.py      # JSON 原子读写
 ├── static/
 │   ├── css/                    # dashboard.css、challenge.css、redesign.css、pages.css、polish.css
@@ -99,6 +102,7 @@ StudyPal/
 │   ├── dashboard.html          # SPA 主页面
 │   ├── auth/                   # 登录、注册
 │   └── admin/                  # 管理后台
+├── tools/                      # dev_preview_server.py（本地预览）
 ├── tests/                      # pytest 回归测试
 └── data/                       # 运行时 JSON（gitignore）
 ```
@@ -125,7 +129,7 @@ pip install pytest
 python -m pytest tests/ -v
 ```
 
-测试覆盖端点健康、认证安全、Token 签名、日记契约、角色人设、产品方向、前端成长、记忆接线、主动关心、持久化、修改密码、界面可访问性与文档一致性；测试自动隔离并还原 `data/`。
+16 个测试文件共 257 项用例，覆盖端点健康、认证安全、Token 签名、日记契约、角色人设、产品方向、前端成长、记忆接线、主动关心（含冷却边界）、持久化、修改密码、界面可访问性、仪表盘标记、部署配置、文档一致性与死链路清理；测试自动隔离并还原 `data/`。
 
 提交规范见 [GITFLOW.md](GITFLOW.md)，贡献说明见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
@@ -145,6 +149,8 @@ gunicorn --bind 0.0.0.0:5000 --workers 4 --threads 2 --timeout 120 app:app
 ## 文档
 
 - [PRODUCT.md](PRODUCT.md)：产品说明（以当前代码为准）
+- [AI_MODEL_DESIGN.md](AI_MODEL_DESIGN.md)：AI 模型接入、角色人设、记忆与数据结构
+- [PERFORMANCE.md](PERFORMANCE.md)：性能实测基线、瓶颈与优化候选
 - [DESIGN_DOC.md](DESIGN_DOC.md)：历史设计稿（顶部标注与实现差异）
 - [CHANGELOG.md](CHANGELOG.md)：变更记录
 

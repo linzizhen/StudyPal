@@ -13,6 +13,10 @@ main (生产环境)
 └── hotfix/xxx (紧急修复)
 ```
 
+> 现状说明：本地与远端目前只保留 `main`，以及 `origin` 上的
+> `feature/complete-refactor`、`feature/ui`、`cleanup/project-audit` 等历史分支。
+> `develop` 是推荐的协作约定，尚未创建；小改动也可直接从 `main` 开 `feature/` 分支。
+
 ### 分支命名规范
 
 | 分支类型 | 命名格式 | 示例 |
@@ -29,7 +33,7 @@ main (生产环境)
 ### 1. 开始新功能
 
 ```bash
-# 确保在最新 develop 分支
+# 确保在最新 develop 分支（尚未创建时用 main）
 git checkout develop
 git pull origin develop
 
@@ -63,7 +67,7 @@ git push -u origin feature/新功能名称
 | `docs` | 文档更新 | `docs: 更新 API 文档` |
 | `style` | 代码格式 | `style: 格式化代码` |
 | `refactor` | 重构 | `refactor: 重构认证模块` |
-| `perf` | 性能优化 | `perf: 优化数据库查询` |
+| `perf` | 性能优化 | `perf: 优化 JSON 读写` |
 | `test` | 测试 | `test: 添加单元测试` |
 | `chore` | 构建/工具 | `chore: 更新依赖` |
 
@@ -99,7 +103,7 @@ git commit -m "WIP"
 - [改动点2]
 
 ## 测试
-- [ ] 已通过本地测试
+- [ ] 已通过本地测试（`python -m pytest tests/`）
 - [ ] 已添加相关测试
 - [ ] 已更新文档
 
@@ -204,16 +208,14 @@ git branch -d hotfix/问题描述
 
 ## Git Hooks
 
-项目使用 pre-commit hooks 确保代码质量：
-
-### 安装
+仓库**尚未附带** `.pre-commit-config.yaml`，因此 `pre-commit install` 目前不会有检查项。如果团队需要提交前检查，请先补上配置再执行：
 
 ```bash
 pip install pre-commit
 pre-commit install
 ```
 
-### 检查内容
+建议的检查内容：
 
 - Python 语法检查
 - 敏感信息检查
