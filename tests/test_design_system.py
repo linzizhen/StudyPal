@@ -244,3 +244,66 @@ def test_card_titles_use_heading_semantics():
         + "\n  ".join(offenders)
     )
 
+
+# ==================== 6. 间距栅格与断点 ====================
+
+# 规格：docs/specs/2026-12-10-layout-grid-refresh-design.md
+SPACING_PROP = re.compile(r"\b(?:padding|margin|gap)(?:-[a-z]+)?:\s*([^;]+);")
+ALLOWED_BREAKPOINTS = {375, 768, 1024, 1440}
+BREAKPOINT_TOLERANCE = 1
+
+
+def _spacing_px_values():
+    """收集 padding/margin/gap 声明中的 px 字面量。"""
+    found = []
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css") or name == "tokens.css":
+            continue
+        for lineno, line in enumerate(_read(os.path.join(CSS_DIR, name)).splitlines(), start=1):
+            for match in SPACING_PROP.finditer(line):
+                for part in match.group(1).split():
+                    if re.fullmatch(r"\d+(?:\.\d+)?px", part):
+                        found.append((name, lineno, part))
+    return found
+
+
+def test_spacing_sits_on_4px_grid():
+    """间距字面量必须是 4 的倍数（规格第 5 节）。"""
+    offenders = [
+        f"{name}:{lineno}: {value}"
+        for name, lineno, value in _spacing_px_values()
+        if float(value[:-2]) % 4 != 0
+    ]
+    assert not offenders, (
+        "以下间距不在 4px 栅格上：\n  " + "\n  ".join(offenders[:40])
+    )
+
+
+def test_breakpoints_are_from_the_fixed_set():
+    """媒体查询断点只允许 375 / 768 / 1024 / 1440（±1）。"""
+    widths = set()
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css"):
+            continue
+        for match in re.finditer(r"@media[^{]*?(\d+)px", _read(os.path.join(CSS_DIR, name))):
+            widths.add(int(match.group(1)))
+
+    offenders = sorted(
+        w for w in widths
+        if not any(abs(w - allowed) <= BREAKPOINT_TOLERANCE for allowed in ALLOWED_BREAKPOINTS)
+    )
+    assert not offenders, f"出现了非约定断点：{offenders}（允许 {sorted(ALLOWED_BREAKPOINTS)}）"
+
+
+def test_spacing_tokens_exist():
+    """tokens.css 必须定义完整的间距与密度令牌。"""
+    tokens = _token_map(_read(TOKENS_FILE))
+    required = [
+        "--space-1", "--space-2", "--space-3", "--space-4", "--space-5",
+        "--space-6", "--space-8", "--space-12",
+        "--card-padding", "--card-padding-compact", "--stack-gap", "--section-gap",
+    ]
+    missing = [name for name in required if name not in tokens]
+    assert not missing, f"tokens.css 缺少：{missing}"
+
+

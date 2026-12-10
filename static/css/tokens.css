@@ -150,11 +150,12 @@
   /* 字号阶的数值序列，供测试校验"字号必须来自阶梯" */
   --text-scale: var(--text-xs) var(--text-sm) var(--text-md) var(--text-lg) var(--text-xl) var(--text-2xl) var(--text-3xl);
 
-  /* 间距阶 */
+  /* 间距阶：4px 栅格（规格 docs/specs/2026-12-10-layout-grid-refresh-design.md） */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
+  --space-5: 20px;
   --space-6: 24px;
   --space-8: 32px;
   --space-12: 48px;
@@ -200,6 +201,9 @@
   --card-radius: var(--r-md);
   --card-shadow: var(--shadow-sm);
   --card-padding: var(--space-6);
+  --card-padding-compact: var(--space-4);
+  --stack-gap: var(--space-4);
+  --section-gap: var(--space-8);
   --btn-radius: var(--r-pill);
   --btn-height: 44px;
   --nav-item-height: 46px;
