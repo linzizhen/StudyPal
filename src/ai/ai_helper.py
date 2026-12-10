@@ -276,13 +276,12 @@ class StudyPalAI:
         异常：
             Exception: 如果 API 调用失败
         """
+        # 记录本次调用前是否已有会话：只有"为这次调用新建"的会话才在失败时回滚，
+        # 用户已有的历史绝不能因为一次失败而删掉。
+        created_conversation = False
         try:
             if conversation_id:
                 self.current_conversation_id = conversation_id
-            elif self.current_conversation_id is None and save_to_history:
-                # 仅在需要落库时才创建会话；只读场景（save_to_history=False）
-                # 不应因为一次问答就在历史里凭空多出一条空会话。
-                self.current_conversation_id = self.ai_memory.create_conversation()
 
             final_system_prompt = system_prompt if system_prompt else SYSTEM_PROMPT
             messages = [
@@ -303,6 +302,10 @@ class StudyPalAI:
                 answer = self._call_openai_compatible(messages)
 
             if save_to_history:
+                # 拿到回答后才创建会话：失败的调用不应在历史里留下空会话
+                if self.current_conversation_id is None:
+                    self.current_conversation_id = self.ai_memory.create_conversation()
+                    created_conversation = True
                 self.ai_memory.add_message("user", question, self.current_conversation_id)
                 self.ai_memory.add_message("assistant", answer, self.current_conversation_id)
 
@@ -312,21 +315,34 @@ class StudyPalAI:
             }
 
         except requests.exceptions.ConnectionError:
+            self._rollback_created_conversation(created_conversation)
             raise Exception(
                 f"无法连接到 AI 服务：{self.base_url}\n"
                 f"请检查网络连接，或确认 API 配置是否正确（当前使用：{self.model_name or self.model_key}）"
             )
         except requests.exceptions.Timeout:
+            self._rollback_created_conversation(created_conversation)
             raise Exception(
                 f"AI 服务响应超时（{self.timeout}秒）\n"
                 f"当前使用模型：{self.model_name}（{self.provider}）\n"
                 f"可以尝试切换到响应更快的模型，如 Groq Llama"
             )
         except Exception as e:
+            self._rollback_created_conversation(created_conversation)
             import traceback as _tb
             print(f"[DEBUG-ASK] AI 调用失败: {type(e).__name__}: {e}", flush=True)
             _tb.print_exc()
             raise Exception(f"AI 请求失败：{str(e)}")
+
+    def _rollback_created_conversation(self, created: bool) -> None:
+        """调用失败时删除本次新建的空会话（不动用户已有历史）。"""
+        if not created or not self.current_conversation_id:
+            return
+        try:
+            self.ai_memory.delete_conversation(self.current_conversation_id)
+        except Exception:
+            pass
+        self.current_conversation_id = None
 
     def ask_simple(self, question: str, save_to_history: bool = True) -> str:
         """

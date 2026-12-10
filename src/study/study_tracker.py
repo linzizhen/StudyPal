@@ -60,12 +60,18 @@ class StudyTracker:
         atomic_write_json(self.data_file, self.data)
 
     def _check_new_day(self):
-        """检查是否是新的一天，重置每日数据"""
+        """检查是否是新的一天，重置当日的内存计数
+
+        只读语义：本方法只重置"今日分钟数/开始时间"，不改连续天数。
+        早期实现会顺带调用 _update_streak()，导致仅仅打开页面
+        （GET /api/study/stats -> get_today_hours）就把 streak_days 加 1，
+        而且不落盘，每次请求在内存里都再加一次。
+        连续天数只在真正结束一次学习时段时更新（见 end_session）。
+        """
         today = datetime.now().strftime("%Y-%m-%d")
         if self.data.get("last_study_date") != today:
             self.data["today_minutes"] = 0
             self.data["today_start"] = None
-            self._update_streak()
 
     def _update_streak(self):
         """更新连续学习天数"""
@@ -104,6 +110,9 @@ class StudyTracker:
         结束一个学习时段
 
         返回学习时长（分钟）
+
+        连续天数在这里更新：无论这次学习是否满 1 分钟，
+        只要今天确实学了，就应该计入打卡。
         """
         if not self.is_studying():
             return 0
@@ -122,10 +131,12 @@ class StudyTracker:
             }
             self.data["sessions"].insert(0, session)
             self.data["today_minutes"] += duration
-            self._update_streak()
+
+        # 今天确实学过（哪怕不满 1 分钟），都计入连续天数；
+        # _update_streak 内部对"今天就学过"的情况是幂等的。
+        self._update_streak()
 
         self.data["today_start"] = None
-        self.data["last_study_date"] = datetime.now().strftime("%Y-%m-%d")
         self.data["last_active_time"] = datetime.now().isoformat()
         self._save()
         return duration

@@ -71,11 +71,11 @@ def register_blueprints(app):
     except Exception as e:
         print(f"user 路由注册失败: {e}")
 
-    try:
-        from routes.home import home_bp
-        app.register_blueprint(home_bp)
-    except Exception as e:
-        print(f"home 路由注册失败: {e}")
+    # 注意：routes/home.py 的 /api/home 与 /api/buddy/roles 分别与
+    # routes/user.py、routes/buddy.py 重复注册。Flask 按注册顺序命中第一个，
+    # 而 home.py 返回的是旧角色表（「学姐」「督学」），与 BUDDY_ROLES 不一致。
+    # 因此这里不再注册 home 蓝图；home.py 保留仅为历史参考。
+    # 见 tests/test_route_uniqueness.py。
 
     try:
         from routes.challenges import challenges_bp
