@@ -65,33 +65,22 @@ def ensure_dir(filepath: str) -> None:
 def atomic_write_json(filepath: str, data: Any) -> None:
     """
     原子化写入 JSON 文件
-    使用文件锁确保并发安全
 
-    参数:
-        filepath: 文件路径
-        data: 要写入的数据
+    做法：先写同目录的临时文件，fsync 后用 os.replace 一步替换目标。
+    os.replace 在同一文件系统内是原子的，读者要么看到旧内容、要么看到
+    新内容，绝不会看到「文件不存在」或写了一半的内容。
+
+    为什么不是「先删再改名」：两步之间崩溃或断电会丢数据，
+    且删除与改名之间读者会看到文件缺失。
     """
     ensure_dir(filepath)
-    temp_path = filepath + '.tmp'
+    temp_path = f"{filepath}.{os.getpid()}.{id(data):x}.tmp"
     try:
         with open(temp_path, 'w', encoding='utf-8') as f:
-            if _file_lock:
-                try:
-                    _lock_file(f, 'exclusive')
-                except (OSError, IOError):
-                    pass
             json.dump(data, f, ensure_ascii=False, indent=2)
             f.flush()
             os.fsync(f.fileno())
-            if _file_lock:
-                try:
-                    _unlock_file(f)
-                except (OSError, IOError):
-                    pass
-        # 原子替换
-        if os.path.exists(filepath):
-            os.remove(filepath)
-        os.rename(temp_path, filepath)
+        os.replace(temp_path, filepath)
     except Exception:
         if os.path.exists(temp_path):
             try:
