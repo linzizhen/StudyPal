@@ -69,6 +69,7 @@ document.addEventListener('DOMContentLoaded', function() {
   updateGreeting();
   loadUserName();
   loadGrowth();
+  loadDashboardOverview();
   loadSubjectProgress();
   loadTimeline();
   loadCaring();
@@ -409,6 +410,55 @@ function loadGrowth() {
       renderGrowth({ streak: streak, todayHours: todayHours, weekHours: weekHours });
     })
     .catch(function() { renderGrowth(fallback); });
+}
+
+// 仪表盘概览：学习时长 / 学习次数 / 完成任务 / 学习天数
+// 数据来自 /api/study/stats 与 /api/tasks/stats，失败时保持 0 而不是显示假数据
+function loadDashboardOverview() {
+  var studyStats = { streak: 0, todayHours: 0, weekHours: 0, sessions: 0 };
+  var taskStats = { completed: 0, total: 0, pending: 0 };
+
+  var pStudy = fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      studyStats = {
+        streak: s.streak_days || 0,
+        todayHours: s.today_hours || 0,
+        weekHours: s.week_hours || 0,
+        sessions: s.total_sessions || 0
+      };
+    })
+    .catch(function() {});
+
+  var pTasks = fetch('/api/tasks/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var t = (data && data.stats) || {};
+      taskStats = {
+        completed: t.completed || 0,
+        total: t.total || 0,
+        pending: t.pending || 0
+      };
+    })
+    .catch(function() {});
+
+  Promise.all([pStudy, pTasks]).then(function() {
+    setText('stat-hours', studyStats.todayHours.toFixed(1));
+    setText('stat-pomodoros', studyStats.sessions);
+    setText('stat-tasks', taskStats.completed);
+    setText('stat-days', studyStats.streak);
+    setText('streak-badge', studyStats.streak + '天连续');
+
+    // 今日目标进度：按任务完成率展示，没有任务时显示 0%
+    var rate = taskStats.total ? Math.round(taskStats.completed / taskStats.total * 100) : 0;
+    var fill = document.getElementById('progress-fill');
+    if (fill) fill.style.width = rate + '%';
+    setText('progress-text', rate + '%');
+    setText('goal-hours', studyStats.todayHours.toFixed(1) + 'h');
+    setText('goal-pomodoros', studyStats.sessions + '次');
+    setText('goal-tasks', taskStats.completed + '/' + taskStats.total + '项');
+  });
 }
 
 function renderGrowth(info) {

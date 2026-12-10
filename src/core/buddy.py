@@ -613,7 +613,9 @@ class Buddy:
             "today_hours": self.study.get_today_hours(),
             "streak_days": self.study.get_streak_days(),
             "week_hours": self.study.get_week_hours(),
-            "continuous_minutes": self.study.get_continuous_study_minutes()
+            "continuous_minutes": self.study.get_continuous_study_minutes(),
+            # 累计学习次数：仪表盘「学习次数」指标使用
+            "total_sessions": len(self.study.data.get("sessions", [])),
         }
 
     def start_study(self, subject: str = "学习") -> bool:
