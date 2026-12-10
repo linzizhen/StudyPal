@@ -17,9 +17,9 @@ body {
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   background:
-    radial-gradient(1200px 620px at 100% -8%, #E4F7F2 0%, rgba(228,247,242,0) 60%),
-    radial-gradient(900px 520px at -8% 6%, #EAF5FB 0%, rgba(234,245,251,0) 55%),
-    var(--bg, #EFF7F5);
+    radial-gradient(1200px 620px at 100% -8%, var(--palette-e4f7f2) 0%, rgba(228,247,242,0) 60%),
+    radial-gradient(900px 520px at -8% 6%, var(--palette-eaf5fb) 0%, rgba(234,245,251,0) 55%),
+    var(--bg, var(--palette-eff7f5));
   background-attachment: fixed;
 }
 
@@ -99,7 +99,7 @@ input:not([type=range]):not([type=checkbox]):not([type=radio]), textarea, select
 input:not([type=range]):not([type=checkbox]):not([type=radio]):focus-visible,
 textarea:focus-visible, select:focus-visible {
   outline: none;
-  border-color: var(--brand-600, #14B8A6);
+  border-color: var(--brand-600, var(--palette-0b7a6f));
   box-shadow: 0 0 0 4px rgba(13, 148, 136, .14);
 }
 
@@ -111,7 +111,7 @@ textarea:focus-visible, select:focus-visible {
 }
 .task-checkbox.checked { animation: spPop .32s var(--ease-out); }
 @keyframes spPop { 0% { transform: scale(.8); } 55% { transform: scale(1.14); } 100% { transform: scale(1); } }
-.task-item.completed .task-title { color: var(--sp-muted, #6B7E8D); text-decoration: line-through; }
+.task-item.completed .task-title { color: var(--sp-muted, var(--palette-526572)); text-decoration: line-through; }
 
 /* ---------- 进度条平滑 ---------- */
 .progress-fill,
@@ -131,7 +131,7 @@ textarea:focus-visible, select:focus-visible {
 .sp-skeleton {
   position: relative;
   overflow: hidden;
-  background: #E9F2F0;
+  background: var(--palette-e9f2f0);
   border-radius: 10px;
   color: transparent !important;
 }
@@ -154,7 +154,7 @@ textarea:focus-visible, select:focus-visible {
   top: 50%; left: 50%;
   margin: -8px 0 0 -8px;
   border: 2px solid rgba(255, 255, 255, .55);
-  border-top-color: #fff;
+  border-top-color: var(--palette-ffffff);
   border-radius: 50%;
   animation: spSpin .7s linear infinite;
 }
@@ -174,8 +174,8 @@ textarea:focus-visible, select:focus-visible {
   max-width: min(90vw, 460px);
   padding: 12px 18px !important;
   background: rgba(255, 255, 255, .98) !important;
-  color: var(--ink, #0F2E2B) !important;
-  border: 1px solid var(--line, #E3F0ED) !important;
+  color: var(--ink, var(--palette-0f2e2b)) !important;
+  border: 1px solid var(--line, var(--palette-e3f0ed)) !important;
   border-radius: 14px !important;
   font-size: 14px !important;
   font-weight: 600 !important;
@@ -190,15 +190,15 @@ textarea:focus-visible, select:focus-visible {
   display: inline-flex;
   width: 20px; height: 20px;
   border-radius: 50%;
-  background: var(--brand-600, #14B8A6);
-  color: #fff;
+  background: var(--brand-600, var(--palette-0b7a6f));
+  color: var(--palette-ffffff);
   font-size: 12px;
   align-items: center;
   justify-content: center;
 }
-#study-pal-toast[data-type="error"]::before { content: "!"; background: #DC2626; }
-#study-pal-toast[data-type="warning"]::before { content: "!"; background: #EA580C; }
-#study-pal-toast[data-type="success"]::before { content: "✓"; background: var(--brand-600, #14B8A6); }
+#study-pal-toast[data-type="error"]::before { content: "!"; background: var(--palette-dc2626); }
+#study-pal-toast[data-type="warning"]::before { content: "!"; background: var(--palette-ea580c); }
+#study-pal-toast[data-type="success"]::before { content: "✓"; background: var(--brand-600, var(--palette-0b7a6f)); }
 
 /* ---------- 减少动效 ---------- */
 @media (prefers-reduced-motion: reduce) {

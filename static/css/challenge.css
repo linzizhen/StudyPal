@@ -37,8 +37,8 @@
     display: flex;
     align-items: center;
     gap: 12px;
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     padding: 12px 16px;
     margin-bottom: 16px;
@@ -49,21 +49,22 @@
     flex: 1;
     min-width: 120px;
     padding: 8px 12px;
-    border: 1px solid #E8E6E1;
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     font-size: 14px;
-    background: #FFFFFF;
-    color: #1E2A33;
+    background: var(--palette-ffffff);
+    color: var(--palette-1e2a33);
 }
 
-.challenge-select:focus {
-    outline: none;
-    border-color: #4AA894;
+.challenge-select:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+    border-color: var(--color-primary-strong);
 }
 
 .challenge-grade-tag {
-    background: #F5F3EE;
-    color: #8C8C8C;
+    background: var(--palette-f5f3ee);
+    color: var(--palette-6b6b6b);
     padding: 4px 10px;
     border-radius: 12px;
     font-size: 12px;
@@ -77,8 +78,8 @@
 
 /* ===== 卡片基础 ===== */
 .challenge-card {
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     padding: 20px;
     margin-bottom: 16px;
@@ -94,13 +95,13 @@
 .challenge-card-title {
     font-size: 18px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
 }
 
 /* ===== 按钮 ===== */
 .challenge-btn-primary {
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
-    color: #FFFFFF;
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
+    color: var(--palette-ffffff);
     border: none;
     border-radius: 20px;
     padding: 8px 20px;
@@ -111,13 +112,13 @@
 }
 
 .challenge-btn-primary:hover {
-    background: #333333;
+    background: var(--palette-333333);
 }
 
 .challenge-btn-ghost {
     background: transparent;
-    color: #1E2A33;
-    border: 1px solid #E8E6E1;
+    color: var(--palette-1e2a33);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 20px;
     padding: 6px 16px;
     font-size: 13px;
@@ -126,13 +127,13 @@
 }
 
 .challenge-btn-ghost:hover {
-    background: #F5F3EE;
+    background: var(--palette-f5f3ee);
 }
 
 .challenge-btn-danger {
     background: transparent;
-    color: #F5222D;
-    border: 1px solid #F5222D;
+    color: var(--palette-f5222d);
+    border: 1px solid var(--palette-f5222d);
     border-radius: 20px;
     padding: 6px 16px;
     font-size: 13px;
@@ -140,7 +141,7 @@
 }
 
 .challenge-btn-danger:hover {
-    background: #FFF1F0;
+    background: var(--palette-fff1f0);
 }
 
 .challenge-btn-sm {
@@ -159,7 +160,7 @@
 .challenge-overview-title {
     font-size: 18px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     margin-bottom: 12px;
 }
 
@@ -176,7 +177,7 @@
 
 .challenge-countdown {
     font-size: 14px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 .challenge-term-progress {
@@ -186,7 +187,7 @@
 .challenge-term-progress-track {
     width: 100%;
     height: 6px;
-    background: #F0F0F0;
+    background: var(--palette-f0f0f0);
     border-radius: 3px;
     overflow: hidden;
     margin-bottom: 6px;
@@ -194,13 +195,13 @@
 
 .challenge-term-progress-fill {
     height: 100%;
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
     border-radius: 3px;
 }
 
 .challenge-term-progress-text {
     font-size: 12px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 /* ===== 学科卡片（纵向） ===== */
@@ -211,8 +212,8 @@
 }
 
 .challenge-subject-card {
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     padding: 16px;
 }
@@ -229,7 +230,7 @@
 .challenge-subject-name {
     font-size: 16px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     display: flex;
     align-items: center;
     gap: 8px;
@@ -255,7 +256,7 @@
 .challenge-subject-percent {
     font-size: 13px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     min-width: 36px;
     text-align: right;
 }
@@ -263,7 +264,7 @@
 .challenge-subject-stars,
 .challenge-subject-score {
     font-size: 14px;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     margin-left: auto;
 }
 
@@ -274,8 +275,8 @@
 }
 
 .challenge-subject-suggestion {
-    background: #FFF8DC;
-    color: #8C6914;
+    background: var(--palette-fff8dc);
+    color: var(--palette-8c6914);
     padding: 4px 10px;
     border-radius: 6px;
     font-size: 12px;
@@ -285,21 +286,21 @@
 
 .challenge-subject-weak {
     font-size: 12px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 /* ===== 进度条 ===== */
 .challenge-progress-bar {
     flex: 1;
     height: 8px;
-    background: #F0F0F0;
+    background: var(--palette-f0f0f0);
     border-radius: 4px;
     overflow: hidden;
 }
 
 .challenge-progress-fill {
     height: 100%;
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
     border-radius: 4px;
     transition: width 0.3s ease;
 }
@@ -313,10 +314,10 @@
     margin-right: 6px;
 }
 
-.challenge-tag-up { background: #E6F7E0; color: #389E0D; }
-.challenge-tag-warn { background: #FFF7E6; color: #D48806; }
-.challenge-tag-danger { background: #FFF1F0; color: #CF1322; }
-.challenge-tag-neutral { background: #F0F0F0; color: #595959; }
+.challenge-tag-up { background: var(--palette-e6f7e0); color: var(--palette-2f7d0b); }
+.challenge-tag-warn { background: var(--palette-fff7e6); color: var(--palette-d48806); }
+.challenge-tag-danger { background: var(--palette-fff1f0); color: var(--palette-cf1322); }
+.challenge-tag-neutral { background: var(--palette-f0f0f0); color: var(--palette-595959); }
 
 /* ===== 成长对比（里程碑） ===== */
 .challenge-milestone-list {
@@ -326,8 +327,8 @@
 }
 
 .challenge-milestone-item {
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     padding: 14px;
     display: grid;
@@ -338,13 +339,13 @@
 
 .challenge-milestone-name {
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     font-size: 14px;
 }
 
 .challenge-milestone-score {
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     font-size: 14px;
     text-align: right;
 }
@@ -352,7 +353,7 @@
 .challenge-milestone-text {
     grid-column: 1 / -1;
     font-size: 13px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 .challenge-milestone-actions {
@@ -368,7 +369,7 @@
     gap: 8px;
     margin-top: 12px;
     font-size: 14px;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     cursor: pointer;
 }
 
@@ -382,7 +383,7 @@
 .challenge-timeline-track {
     width: 100%;
     height: 3px;
-    background: #F0F0F0;
+    background: var(--palette-f0f0f0);
     border-radius: 2px;
     margin-bottom: 16px;
     overflow: hidden;
@@ -390,7 +391,7 @@
 
 .challenge-timeline-progress {
     height: 100%;
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
     border-radius: 2px;
     transition: width 0.3s ease;
 }
@@ -402,8 +403,8 @@
 }
 
 .challenge-timeline-node {
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     padding: 12px 14px;
     display: grid;
@@ -419,13 +420,13 @@
 
 .challenge-timeline-name {
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     font-size: 14px;
 }
 
 .challenge-timeline-meta {
     font-size: 12px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     display: flex;
     gap: 6px;
     align-items: center;
@@ -460,35 +461,35 @@
 
 .challenge-distribution-name {
     font-size: 13px;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
 }
 
 .challenge-distribution-bar-wrap {
     height: 6px;
-    background: #F0F0F0;
+    background: var(--palette-f0f0f0);
     border-radius: 3px;
     overflow: hidden;
 }
 
 .challenge-distribution-bar {
     height: 100%;
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
     border-radius: 3px;
 }
 
 .challenge-distribution-val {
     font-size: 12px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     text-align: right;
 }
 
 /* ===== 每日一句 ===== */
 .challenge-daily-quote {
-    background: #FFF8DC;
-    border-left: 3px solid #FAAD14;
+    background: var(--palette-fff8dc);
+    border-left: 3px solid var(--palette-b45309);
     padding: 12px 16px;
     border-radius: 4px;
-    color: #5C4400;
+    color: var(--palette-5c4400);
     font-size: 13px;
     margin-top: 16px;
 }
@@ -496,13 +497,13 @@
 /* ===== 初中学习小组 ===== */
 .challenge-companion-panel .challenge-companion-tip {
     font-size: 13px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     padding: 8px 0;
 }
 
 /* ===== 小学家长面板 ===== */
 .challenge-parent-panel {
-    border-color: #FFD93D;
+    border-color: var(--palette-b45309);
 }
 
 .challenge-parent-stats {
@@ -514,7 +515,7 @@
 .challenge-parent-stat {
     flex: 1;
     text-align: center;
-    background: #FFF8DC;
+    background: var(--palette-fff8dc);
     border-radius: 6px;
     padding: 8px;
 }
@@ -522,17 +523,17 @@
 .challenge-parent-stat-val {
     font-size: 22px;
     font-weight: 700;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
 }
 
 .challenge-parent-stat-label {
     font-size: 11px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 .challenge-parent-suggest {
-    background: #FFF8DC;
-    color: #8C6914;
+    background: var(--palette-fff8dc);
+    color: var(--palette-8c6914);
     padding: 8px 12px;
     border-radius: 6px;
     font-size: 13px;
@@ -543,8 +544,8 @@
 .challenge-empty {
     text-align: center;
     padding: 60px 20px;
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
 }
 
@@ -556,19 +557,19 @@
 .challenge-empty-title {
     font-size: 18px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     margin-bottom: 8px;
 }
 
 .challenge-empty-desc {
     font-size: 14px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     margin-bottom: 20px;
 }
 
 .challenge-empty-state-sm {
     text-align: center;
-    color: #BFBFBF;
+    color: var(--palette-6b6b6b);
     font-size: 13px;
     padding: 20px;
 }
@@ -586,8 +587,8 @@
 }
 
 .challenge-modal-content {
-    background: #FFFFFF;
-    border: 1px solid #E8E6E1;
+    background: var(--palette-ffffff);
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 12px;
     padding: 24px;
     width: 100%;
@@ -607,14 +608,14 @@
 .challenge-modal-title {
     font-size: 18px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
 }
 
 .challenge-modal-close {
     background: transparent;
     border: none;
     font-size: 24px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     cursor: pointer;
     line-height: 1;
     padding: 0;
@@ -623,11 +624,11 @@
 }
 
 .challenge-modal-close:hover {
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
 }
 
 .challenge-modal-info {
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -640,7 +641,7 @@
 .challenge-form-label {
     display: block;
     font-size: 13px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     margin-bottom: 6px;
     font-weight: 500;
 }
@@ -648,11 +649,11 @@
 .challenge-input {
     width: 100%;
     padding: 10px 12px;
-    border: 1px solid #E8E6E1;
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     font-size: 14px;
-    background: #FFFFFF;
-    color: #1E2A33;
+    background: var(--palette-ffffff);
+    color: var(--palette-1e2a33);
     font-family: inherit;
     box-sizing: border-box;
 }
@@ -662,9 +663,10 @@ textarea.challenge-input {
     min-height: 60px;
 }
 
-.challenge-input:focus {
-    outline: none;
-    border-color: #4AA894;
+.challenge-input:focus-visible {
+    outline: var(--focus-ring-width) solid var(--color-focus);
+    outline-offset: var(--focus-ring-offset);
+    border-color: var(--color-primary-strong);
 }
 
 .challenge-form-inline {
@@ -703,18 +705,18 @@ textarea.challenge-input {
 }
 
 .challenge-grade-option {
-    border: 1px solid #E8E6E1;
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 8px;
     padding: 20px 12px;
     text-align: center;
     cursor: pointer;
     transition: all 0.2s;
-    background: #FFFFFF;
+    background: var(--palette-ffffff);
 }
 
 .challenge-grade-option:hover {
-    border-color: #4AA894;
-    background: #FAFAFA;
+    border-color: var(--palette-0b7a6f);
+    background: var(--palette-fafafa);
 }
 
 .challenge-grade-option-icon {
@@ -725,13 +727,13 @@ textarea.challenge-input {
 .challenge-grade-option-name {
     font-size: 16px;
     font-weight: 600;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
     margin-bottom: 4px;
 }
 
 .challenge-grade-option-desc {
     font-size: 12px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 /* ===== 学段胶囊按钮（新建弹窗） ===== */
@@ -743,18 +745,18 @@ textarea.challenge-input {
 .challenge-grade-pill {
     flex: 1;
     background: transparent;
-    border: 1px solid #E8E6E1;
+    border: 1px solid var(--palette-e8e6e1);
     border-radius: 20px;
     padding: 8px;
     font-size: 14px;
     cursor: pointer;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 .challenge-grade-pill.active {
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
-    color: #FFFFFF;
-    border-color: #4AA894;
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
+    color: var(--palette-ffffff);
+    border-color: var(--palette-0b7a6f);
 }
 
 /* ===== 图标选择 ===== */
@@ -779,12 +781,12 @@ textarea.challenge-input {
 }
 
 .challenge-icon-btn:hover {
-    background: #F5F3EE;
+    background: var(--palette-f5f3ee);
 }
 
 .challenge-icon-btn.active {
-    border-color: #4AA894;
-    background: #FAFAFA;
+    border-color: var(--palette-0b7a6f);
+    background: var(--palette-fafafa);
 }
 
 /* ===== 历史记录表格 ===== */
@@ -798,12 +800,12 @@ textarea.challenge-input {
 .challenge-history-table td {
     padding: 8px 12px;
     text-align: left;
-    border-bottom: 1px solid #E8E6E1;
+    border-bottom: 1px solid var(--palette-e8e6e1);
 }
 
 .challenge-history-table th {
     font-weight: 600;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
     font-size: 12px;
 }
 
@@ -813,12 +815,12 @@ textarea.challenge-input {
 }
 
 .challenge-home-entry-card:hover {
-    background: #FAFAFA;
+    background: var(--palette-fafafa);
 }
 
 .challenge-home-entry-desc {
     font-size: 14px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 .challenge-home-entry-progress {
@@ -828,7 +830,7 @@ textarea.challenge-input {
 .progress-bar-wrap {
     width: 100%;
     height: 8px;
-    background: #F0F0F0;
+    background: var(--palette-f0f0f0);
     border-radius: 4px;
     overflow: hidden;
     margin-bottom: 6px;
@@ -836,21 +838,21 @@ textarea.challenge-input {
 
 .progress-bar-wrap .progress-bar {
     height: 100%;
-    background: linear-gradient(135deg, #6FD3BE, #4AA894);
+    background: linear-gradient(135deg, var(--palette-0b7a6f), var(--palette-0b7a6f));
     border-radius: 4px;
     transition: width 0.3s ease;
 }
 
 .challenge-home-entry-text {
     font-size: 12px;
-    color: #8C8C8C;
+    color: var(--palette-6b6b6b);
 }
 
 /* ==================== 薄荷绿统一主题层（与 dashboard 保持一致） ==================== */
 .page-challenges-wrap,
 .challenge-body {
     font-family: "Nunito", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    color: #1E2A33;
+    color: var(--palette-1e2a33);
 }
 .challenge-topbar {
     border-radius: 16px;
@@ -858,6 +860,6 @@ textarea.challenge-input {
     box-shadow: 0 1px 2px rgba(30, 42, 51, .04), 0 12px 30px rgba(30, 42, 51, .07);
 }
 .challenge-select { border-radius: 10px; }
-.challenge-select:focus-visible { outline: 2px solid #5BBFAA; outline-offset: 2px; }
-.challenge-grade-tag { background: rgba(91, 191, 170, .14); color: #4AA894; }
-.challenge-home-entry-card:hover { background: #F6FAFB; }
+.challenge-select:focus-visible { outline: 2px solid var(--palette-0b7a6f); outline-offset: 2px; }
+.challenge-grade-tag { background: rgba(91, 191, 170, .14); color: var(--palette-0b7a6f); }
+.challenge-home-entry-card:hover { background: var(--palette-f6fafb); }
