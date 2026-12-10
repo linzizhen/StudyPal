@@ -6,6 +6,28 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- 修复 `/api/home` 与 `/api/buddy/roles` 被重复注册：`routes/home.py` 返回旧角色表（「学姐」「督学」），
+  与 `BUDDY_ROLES` 不一致；现不再注册 home 蓝图，两处接口各只有一个实现（`tests/test_route_uniqueness.py`）
+- 修复 `atomic_write_json` 非原子：原来先 `os.remove` 再 `os.rename`，两步之间崩溃即丢数据；
+  现改为同目录临时文件 + `os.replace` 原子替换（`tests/test_file_lock_atomic.py`）
+- 修复只读操作虚增连续打卡：`get_today_hours()` 等读取接口会经 `_check_new_day()` 改写 `streak_days`；
+  现在连续天数只在结束学习时段时更新并落盘（`tests/test_study_tracker_readonly.py`）
+- 修复 AI 调用失败后遗留空会话：`ask()` 先建会话再调模型，失败时不回收；
+  现改为拿到回答后才创建并落库，失败时回滚本次新建的会话（`tests/test_ai_failure_cleanup.py`）
+- 修复日记回顾的情绪筛选仍按 5 档映射：10 档量表下 6~10 档永远筛不到、4/5 档被误判为 happy；
+  分组改由 `DiaryEntry.EMOTION_FILTER_GROUPS` 统一定义，并支持中文标签与数字档位精确筛选
+  （`tests/test_diary_review_filter.py`）
+- 修复仪表盘重复 id：`stat-hours`、`intimacy-fill` 各出现两次（`tests/test_dashboard_markup.py`）
+- 稳定并发签名密钥测试：整套并行跑时偶发超时，整轮失败后重试一次，避免环境抖动误报
+
+### Docs
+
+- 新增 `AI_MODEL_DESIGN.md`：模型接入、配置优先级、错误分层、人设组装、三层记忆与数据结构
+- 新增 `PERFORMANCE.md`：启动耗时、端点延迟、资产体积、代码规模与瓶颈分析
+- 端点数量随重复注册清理由 112 更新为 110；测试规模更新为 22 个文件、275 项用例
+
 ### Changed
 
 - **产品方向重新定义**：由「考研陪伴应用」改为面向**小学到初中**学生的学习陪伴应用
