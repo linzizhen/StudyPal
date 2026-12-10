@@ -688,7 +688,13 @@ function loadBuddyPageStats() {
     .then(function(r) { return r.ok ? r.json() : null; })
     .then(function(data) {
       var s = (data && data.stats) || {};
-      setText('buddy-stat-hours', (s.today_hours || 0).toFixed(1) + 'h');
+      // 数值与单位分开渲染：单位是独立的 .stat-unit 节点
+      var hoursEl = document.getElementById('buddy-stat-hours');
+      if (hoursEl) {
+        var numberEl = hoursEl.querySelector('.stat-number');
+        if (numberEl) numberEl.textContent = (s.today_hours || 0).toFixed(1);
+        else hoursEl.textContent = (s.today_hours || 0).toFixed(1) + 'h';
+      }
     })
     .catch(function() {});
 }
