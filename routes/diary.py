@@ -120,14 +120,9 @@ def get_diary_review():
 
     entries = diary.get_entries(limit=days)
 
-    # 如果有情绪筛选
+    # 情绪筛选：量表是 10 档，分组与标签都取自 diary 模块，不在此硬编码
     if emotion_filter:
-        emotion_map = {
-            'happy': [4, 5],
-            'neutral': [3],
-            'sad': [1, 2]
-        }
-        target_levels = emotion_map.get(emotion_filter, [])
+        target_levels = _resolve_emotion_filter(emotion_filter)
         if target_levels:
             entries = [e for e in entries if e.emotion_level in target_levels]
 
@@ -139,6 +134,36 @@ def get_diary_review():
         'entries': [e.to_dict() for e in entries],
         'analysis': analysis
     })
+
+
+def _resolve_emotion_filter(value):
+    """把回顾页的筛选值解析成档位列表；无法识别时返回空列表（不筛选）。
+
+    支持的写法：
+      - 分组键：happy / neutral / sad（见 DiaryEntry.EMOTION_FILTER_GROUPS）
+      - 中文标签：如「疲惫」
+      - 数字档位：如 "7"
+    """
+    from src.diary.diary import DiaryEntry
+
+    text = (value or '').strip()
+    if not text:
+        return []
+
+    groups = DiaryEntry.EMOTION_FILTER_GROUPS
+    if text in groups:
+        return list(groups[text])
+
+    if text.isdigit():
+        level = int(text)
+        if DiaryEntry.EMOTION_MIN_LEVEL <= level <= DiaryEntry.EMOTION_MAX_LEVEL:
+            return [level]
+        return []
+
+    for level, label in DiaryEntry.EMOTION_LABELS.items():
+        if label == text:
+            return [level]
+    return []
 
 
 def _analyze_diary_entries(entries):

@@ -121,6 +121,14 @@ DiaryEntry.EMOTION_MAX_LEVEL = max(e["level"] for e in DiaryEntry.EMOTIONS)
 # 等级 -> 标签 映射（routes/diary.py:76 与 src/core/buddy.py:664 都在用它）
 DiaryEntry.EMOTION_LABELS = {e["level"]: e["label"] for e in DiaryEntry.EMOTIONS}
 
+# 回顾页的粗粒度筛选分组：覆盖全部 10 档，避免各接口各写一套旧 5 档映射。
+# 1-3 偏负面、4-5 平和、6-10 偏正面（疲惫虽是低能量，但归入中性更稳妥）。
+DiaryEntry.EMOTION_FILTER_GROUPS = {
+    "sad": [1, 2, 3],
+    "neutral": [4, 5, 10],
+    "happy": [6, 7, 8, 9],
+}
+
 # 默认情绪档（量表中位：愉快），供路由在未传参时使用
 DiaryEntry.EMOTION_LABELS_DEFAULT_LEVEL = 5
 
