@@ -8,6 +8,10 @@
 
 ### Fixed
 
+- 修复匿名请求可读写他人账号：`/api/buddy/quick-chat` 缺少 `@auth_optional`，未登录时回退到
+  `users.json` 的第一个用户；`routes/ai_model.py` 的游客分支同样直接返回第一个用户，
+  未登录也能改写真实账号的模型配置。现在游客使用环境默认配置，模型配置接口要求登录
+  （`tests/test_user_isolation.py`）
 - 修复 `/api/home` 与 `/api/buddy/roles` 被重复注册：`routes/home.py` 返回旧角色表（「学姐」「督学」），
   与 `BUDDY_ROLES` 不一致；现不再注册 home 蓝图，两处接口各只有一个实现（`tests/test_route_uniqueness.py`）
 - 修复 `atomic_write_json` 非原子：原来先 `os.remove` 再 `os.rename`，两步之间崩溃即丢数据；
@@ -25,6 +29,8 @@
 ### Docs
 
 - 新增 `AI_MODEL_DESIGN.md`：模型接入、配置优先级、错误分层、人设组装、三层记忆与数据结构
+- 新增 `SECURITY.md`：认证授权、多用户隔离原则、密钥保护、已修复问题与残留风险
+- 新增 `DATA_AND_STORAGE.md`：数据文件清单、原子读写契约、关键数据结构与生命周期
 - 新增 `PERFORMANCE.md`：启动耗时、端点延迟、资产体积、代码规模与瓶颈分析
 - 端点数量随重复注册清理由 112 更新为 110；测试规模更新为 22 个文件、275 项用例
 

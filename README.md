@@ -150,6 +150,8 @@ gunicorn --bind 0.0.0.0:5000 --workers 4 --threads 2 --timeout 120 app:app
 
 - [PRODUCT.md](PRODUCT.md)：产品说明（以当前代码为准）
 - [AI_MODEL_DESIGN.md](AI_MODEL_DESIGN.md)：AI 模型接入、角色人设、记忆与数据结构
+- [SECURITY.md](SECURITY.md)：认证授权、多用户隔离、密钥保护与已知风险
+- [DATA_AND_STORAGE.md](DATA_AND_STORAGE.md)：数据文件清单、读写契约与数据结构
 - [PERFORMANCE.md](PERFORMANCE.md)：性能实测基线、瓶颈与优化候选
 - [DESIGN_DOC.md](DESIGN_DOC.md)：历史设计稿（顶部标注与实现差异）
 - [CHANGELOG.md](CHANGELOG.md)：变更记录
