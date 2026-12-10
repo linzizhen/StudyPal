@@ -6,27 +6,27 @@
 
 :root {
   /* 品牌 / 语义色 */
-  --brand-900: #0B7A6F;
-  --brand-700: #0D9488;
-  --brand-600: #14B8A6;
-  --brand-300: #5EEAD4;
-  --brand-100: #CCFBF1;
-  --brand-50:  #F0FDFA;
+  --brand-900: var(--palette-0b7a6f);
+  --brand-700: var(--palette-0b7a6f);
+  --brand-600: var(--palette-0b7a6f);
+  --brand-300: var(--palette-5eead4);
+  --brand-100: var(--palette-ccfbf1);
+  --brand-50:  var(--palette-f0fdfa);
 
-  --accent-700: #C2410C;
-  --accent:     #EA580C;
-  --accent-100: #FFEDD5;
+  --accent-700: var(--palette-c2410c);
+  --accent:     var(--palette-ea580c);
+  --accent-100: var(--palette-ffedd5);
 
-  --ink:    #0F2E2B;
-  --ink-2:  #2C4A45;
-  --muted:  #5A736F;
+  --ink:    var(--palette-0f2e2b);
+  --ink-2:  var(--palette-2c4a45);
+  --muted:  var(--palette-5a736f);
 
-  --bg:        #EFF7F5;
-  --surface:   #FFFFFF;
-  --surface-2: #F6FBFA;
+  --bg:        var(--palette-eff7f5);
+  --surface:   var(--palette-ffffff);
+  --surface-2: var(--palette-f6fbfa);
 
-  --line:   #E3F0ED;
-  --line-2: #CDE6E0;
+  --line:   var(--palette-e3f0ed);
+  --line-2: var(--palette-cde6e0);
 
   /* 圆角 / 阴影 / 间距 */
   --r-sm: 12px;
@@ -45,8 +45,8 @@ body {
   font-family: var(--font-b);
   color: var(--ink);
   background:
-    radial-gradient(1100px 560px at 82% -12%, #D6F5EE 0%, rgba(214, 245, 238, 0) 60%),
-    radial-gradient(900px 520px at -8% 112%, #E4F8F3 0%, rgba(228, 248, 243, 0) 55%),
+    radial-gradient(1100px 560px at 82% -12%, var(--palette-d6f5ee) 0%, rgba(214, 245, 238, 0) 60%),
+    radial-gradient(900px 520px at -8% 112%, var(--palette-e4f8f3) 0%, rgba(228, 248, 243, 0) 55%),
     var(--bg);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -59,7 +59,7 @@ body {
 
 /* ---------------------------- 侧边栏 ---------------------------- */
 .sidebar {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F7FCFB 100%);
+  background: linear-gradient(180deg, var(--palette-ffffff) 0%, var(--palette-f7fcfb) 100%);
   border-right: 1px solid var(--line);
 }
 .logo-icon {
@@ -81,7 +81,7 @@ body {
 .user-name { font-weight: 800; color: var(--ink); }
 .level-badge {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   border-radius: var(--r-pill);
   font-weight: 700;
   padding: 2px 8px;
@@ -99,7 +99,7 @@ body {
 .nav-item:hover { background: var(--brand-50); color: var(--brand-900); }
 .nav-item.active {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   box-shadow: 0 8px 18px rgba(13, 148, 136, .26);
 }
 .nav-icon { display: flex; align-items: center; justify-content: center; }
@@ -108,7 +108,7 @@ body {
 
 /* ---------------------------- 右栏 ---------------------------- */
 .right-sidebar {
-  background: linear-gradient(180deg, #FFFFFF 0%, #F9FDFC 100%);
+  background: linear-gradient(180deg, var(--palette-ffffff) 0%, var(--palette-f9fdfc) 100%);
   border-left: 1px solid var(--line);
   padding: 18px 16px;
 }
@@ -142,7 +142,7 @@ body {
 /* ---------------------------- 按钮 ---------------------------- */
 .btn-primary {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   border: none;
   border-radius: var(--r-pill);
   padding: 10px 22px;
@@ -151,7 +151,7 @@ body {
   transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
 }
 .btn-primary:hover {
-  background: linear-gradient(135deg, #0FB3A6, var(--brand-900));
+  background: linear-gradient(135deg, var(--palette-0fb3a6), var(--brand-900));
   transform: translateY(-1px);
   box-shadow: 0 12px 24px rgba(13, 148, 136, .32);
 }
@@ -323,7 +323,7 @@ select:focus, textarea:focus {
   background: var(--surface);
   box-shadow: 0 0 0 4px rgba(20, 184, 166, .14);
 }
-input::placeholder, textarea::placeholder { color: #93A8A4; }
+input::placeholder, textarea::placeholder { color: var(--palette-93a8a4); }
 
 /* ---------------------------- 任务 ---------------------------- */
 .add-task-bar { padding: 14px; border-radius: var(--r-md); }
@@ -338,7 +338,7 @@ input::placeholder, textarea::placeholder { color: #93A8A4; }
 }
 .filter-tab.active {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   border-color: transparent;
   box-shadow: 0 6px 14px rgba(13, 148, 136, .22);
 }
@@ -352,14 +352,14 @@ input::placeholder, textarea::placeholder { color: #93A8A4; }
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
   border-color: transparent;
 }
-.task-checkbox.checked::after { color: #fff; }
+.task-checkbox.checked::after { color: var(--palette-ffffff); }
 .task-text { font-size: 14.5px; color: var(--ink); }
 .task-delete { color: var(--muted); }
 
 /* ---------------------------- 日记 ---------------------------- */
 .diary-editor { padding: 22px; border-radius: var(--r-md); }
 .diary-title-input { font-size: 22px; font-weight: 800; color: var(--ink); }
-.diary-title-input::placeholder { font-weight: 700; color: #9DB2AE; }
+.diary-title-input::placeholder { font-weight: 700; color: var(--palette-9db2ae); }
 .diary-content { font-size: 15px; color: var(--ink-2); border-bottom: 1.5px dashed var(--line-2); }
 .mood-btn.selected {
   background: var(--brand-100);
@@ -384,13 +384,13 @@ input::placeholder, textarea::placeholder { color: #93A8A4; }
 }
 .message-user .message-bubble, .message.me .message-bubble {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   border: none;
   border-radius: 16px 4px 16px 16px;
 }
 .btn-send {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   border: none;
   border-radius: 14px;
   box-shadow: 0 6px 16px rgba(13, 148, 136, .28);
@@ -408,7 +408,7 @@ input::placeholder, textarea::placeholder { color: #93A8A4; }
 .quick-chip:hover {
   background: var(--brand-600);
   border-color: transparent;
-  color: #fff;
+  color: var(--palette-ffffff);
 }
 .quick-action-btn {
   border-radius: var(--r-sm);
@@ -539,7 +539,7 @@ input::placeholder, textarea::placeholder { color: #93A8A4; }
 .pomo-chip:hover { background: var(--brand-50); border-color: var(--brand-300); }
 .pomo-chip.active {
   background: linear-gradient(135deg, var(--brand-600), var(--brand-700));
-  color: #fff;
+  color: var(--palette-ffffff);
   border-color: transparent;
 }
 .pomo-focus-card .pomo-controls { margin-bottom: 16px; }

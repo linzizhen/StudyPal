@@ -1,0 +1,164 @@
+"""
+设计系统回归测试
+
+规格：docs/specs/2026-12-10-frontend-design-refresh-design.md
+
+锁定三件事：
+  1. 令牌是唯一的颜色来源：除 tokens.css 的基础层外，其它 CSS 不得出现裸十六进制色值
+  2. 可访问性：语义色的对比度达到 WCAG 2.2 AA（正文 4.5:1）
+  3. 页面确实加载了令牌，并且有动效降级与可见焦点
+
+运行：
+  python -m pytest tests/test_design_system.py -v
+"""
+
+import os
+import re
+import sys
+
+import pytest
+
+PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, PROJECT_ROOT)
+
+CSS_DIR = os.path.join(PROJECT_ROOT, "static", "css")
+TOKENS_FILE = os.path.join(CSS_DIR, "tokens.css")
+DASHBOARD = os.path.join(PROJECT_ROOT, "templates", "dashboard.html")
+
+# tokens.css 自身允许写基础色板（它就是色值的唯一定义处）
+HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+
+
+def _read(path):
+    with open(path, encoding="utf-8") as handle:
+        return handle.read()
+
+
+def _token_map(css_text):
+    """解析 :root 里的 --name: value; 声明。"""
+    return dict(re.findall(r"(--[\w-]+)\s*:\s*([^;]+);", css_text))
+
+
+# ==================== 1. 令牌是唯一颜色来源 ====================
+
+
+def test_tokens_file_exists_with_core_tokens():
+    """tokens.css 必须定义核心语义令牌。"""
+    assert os.path.exists(TOKENS_FILE), "缺少 static/css/tokens.css"
+    tokens = _token_map(_read(TOKENS_FILE))
+
+    required = [
+        "--color-primary", "--color-accent", "--color-bg", "--color-surface",
+        "--color-text", "--color-text-muted", "--color-border",
+        "--color-success", "--color-danger", "--color-focus",
+        "--font-heading", "--font-body",
+        "--r-sm", "--r-md", "--shadow-sm",
+        "--dur-fast", "--dur-base",
+    ]
+    missing = [name for name in required if name not in tokens]
+    assert not missing, f"tokens.css 缺少令牌：{missing}"
+
+
+def test_no_raw_hex_outside_tokens():
+    """除 tokens.css 外，任何 CSS 都不得出现裸十六进制色值。"""
+    offenders = []
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css") or name == "tokens.css":
+            continue
+        path = os.path.join(CSS_DIR, name)
+        for lineno, line in enumerate(_read(path).splitlines(), start=1):
+            if HEX.search(line):
+                offenders.append(f"{name}:{lineno}: {line.strip()[:80]}")
+
+    assert not offenders, (
+        "以下位置直接写死了颜色，应改为引用设计令牌：\n  " + "\n  ".join(offenders)
+    )
+
+
+# ==================== 2. 对比度 ====================
+
+
+def _relative_luminance(hex_color):
+    value = hex_color.lstrip("#")
+    if len(value) == 3:
+        value = "".join(ch * 2 for ch in value)
+    channels = [int(value[i:i + 2], 16) / 255 for i in (0, 2, 4)]
+
+    def linear(channel):
+        return channel / 12.92 if channel <= 0.03928 else ((channel + 0.055) / 1.055) ** 2.4
+
+    r, g, b = (linear(c) for c in channels)
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b
+
+
+def contrast_ratio(fg, bg):
+    """WCAG 2.x 对比度公式。"""
+    l1, l2 = _relative_luminance(fg), _relative_luminance(bg)
+    lighter, darker = max(l1, l2), min(l1, l2)
+    return (lighter + 0.05) / (darker + 0.05)
+
+
+def _resolve(tokens, name, depth=0):
+    """把 var(--x) 链解析成最终色值。"""
+    value = tokens[name].strip()
+    match = re.fullmatch(r"var\((--[\w-]+)\)", value)
+    if match and depth < 10:
+        return _resolve(tokens, match.group(1), depth + 1)
+    return value
+
+
+@pytest.mark.parametrize("text_token, bg_token", [
+    ("--color-text", "--color-surface"),
+    ("--color-text", "--color-bg"),
+    ("--color-text-muted", "--color-surface"),
+    ("--color-text-muted", "--color-bg"),
+    ("--color-primary", "--color-surface"),
+    ("--color-success", "--color-surface"),
+    ("--color-danger", "--color-surface"),
+    ("--color-on-primary", "--color-primary"),
+])
+def test_semantic_color_contrast_meets_aa(text_token, bg_token):
+    """语义色组合的对比度必须达到 AA 的 4.5:1。"""
+    tokens = _token_map(_read(TOKENS_FILE))
+    fg = _resolve(tokens, text_token)
+    bg = _resolve(tokens, bg_token)
+
+    assert HEX.fullmatch(fg), f"{text_token} 未解析为色值：{fg}"
+    assert HEX.fullmatch(bg), f"{bg_token} 未解析为色值：{bg}"
+
+    ratio = contrast_ratio(fg, bg)
+    assert ratio >= 4.5, f"{text_token} 在 {bg_token} 上对比度只有 {ratio:.2f}:1"
+
+
+# ==================== 3. 页面接线与可访问性 ====================
+
+
+def test_dashboard_loads_tokens_first():
+    """tokens.css 必须是最先加载的样式表。"""
+    html = _read(DASHBOARD)
+    css_links = re.findall(r'<link[^>]+href="(/static/css/[^"]+)"', html)
+    assert css_links, "未找到样式表引用"
+    assert css_links[0].endswith("tokens.css"), (
+        f"第一个样式表应为 tokens.css，实际是 {css_links[0]}"
+    )
+
+
+def test_reduced_motion_fallback_exists():
+    """必须有 prefers-reduced-motion 降级。"""
+    tokens_css = _read(TOKENS_FILE)
+    assert "prefers-reduced-motion" in tokens_css, "tokens.css 未处理减少动效"
+
+
+def test_focus_is_visible():
+    """不得出现去掉焦点样式又没有替代的规则。"""
+    offenders = []
+    for name in sorted(os.listdir(CSS_DIR)):
+        if not name.endswith(".css"):
+            continue
+        text = _read(os.path.join(CSS_DIR, name))
+        for match in re.finditer(r"outline\s*:\s*none", text):
+            start = max(0, match.start() - 300)
+            window = text[start:match.end() + 300]
+            if "focus-visible" not in window and "box-shadow" not in window:
+                offenders.append(f"{name}: {match.group(0)} 附近没有替代焦点样式")
+    assert not offenders, "\n".join(offenders)
