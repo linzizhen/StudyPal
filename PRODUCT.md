@@ -82,6 +82,7 @@ StudyPal/
 ├── static/                # 静态资源
 │   ├── css/
 │   └── js/
+├── tools/                 # 本地预览脚本
 └── data/                  # JSON 数据存储
 ```
 
@@ -249,7 +250,7 @@ Authorization: Bearer <token>
 人设由三层组成：
 
 1. **角色定义**（`BUDDY_ROLES`）— 名字、性格、适合的孩子、常用词、开场白
-2. **对话风格**（`ROLE_STYLE_RULES`）— 80 条口语化规则 + 每角色专属风格
+2. **对话风格**（`ROLE_STYLE_RULES`）— 99 条口语化规则（分语气风格、场景限定、细节补充、表达要求、互动感五组）+ 每角色专属风格
 3. **游戏化讲解**（`BUDDY_EXPLAIN_PROMPTS`）— 每角色独立的游戏化舞台与输出格式
 
 ---
@@ -291,7 +292,7 @@ Authorization: Bearer <token>
 | pro | 1000 次/月 | 全部功能优先 |
 | vip | 10000 次/月 | 全部功能 |
 
-> 说明：额度限制由 `src/auth/auth.py` 的 `ai_limit_required` 装饰器实现。**目前没有支付或订阅购买接口**，等级字段与额度判断存在，但无计费流程。
+> 说明：额度字段与 `ai_limit_required` 装饰器都已存在，但该装饰器目前**没有挂到任何端点上**（`routes/buddy.py` 只导入了它），因此额度判断尚未真正生效。**目前也没有支付或订阅购买接口**，等级字段存在，但没有计费流程。
 
 ---
 
@@ -394,7 +395,7 @@ python -m pytest tests/ -v
 - 订阅等级（Free / Pro / VIP）
 - AI 调用次数限制
 - 6 种搭子性格系统
-- 80 条口语化规则
+- 99 条口语化规则（发布时文档写作 80 条，实际条目以 `NATURAL_LANGUAGE_RULES` 为准）
 
 > 注：v3.0 规划中的「迁移到 SQLAlchemy ORM」「多用户数据隔离」「PostgreSQL」并未落地，相关代码已在后续清理中移除。
 

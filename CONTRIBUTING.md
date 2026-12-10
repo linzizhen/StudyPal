@@ -6,8 +6,8 @@
 
 ```bash
 # 克隆项目
-git clone https://github.com/linzizhen/StudyBuddy.git
-cd StudyBuddy
+git clone https://github.com/linzizhen/StudyPal.git
+cd StudyPal
 
 # 安装依赖
 pip install -r requirements.txt
@@ -33,9 +33,9 @@ python app.py
 
 ### CSS
 
-- 使用 CSS 变量（`variables.css`）
-- 组件样式放在 `components.css`
-- 移动端样式放在 `mobile.css`
+- 新样式优先沿用现有的 CSS 变量
+- 组件样式放在对应的 `static/css/*.css`（如 `dashboard.css`、`challenge.css`）
+- 移动端样式用媒体查询放进同一文件，不另建入口
 
 ## 分支命名
 
@@ -45,6 +45,8 @@ python app.py
 | 修复 | `fix/问题描述` | `fix/chat-timeout` |
 | 重构 | `refactor/模块名称` | `refactor/auth-system` |
 | 文档 | `docs/文档类型` | `docs/api-reference` |
+
+完整的分支与发布流程见 [GITFLOW.md](GITFLOW.md)。
 
 ## 提交规范
 
@@ -84,6 +86,16 @@ git commit -m "fix(chat): 修复超时后无法重连问题"
 git commit -m "docs: 更新 API 文档"
 ```
 
+## 测试
+
+提交前请跑一遍回归测试：
+
+```bash
+python -m pytest tests/ -q
+```
+
+新增行为请补对应用例；测试会自动隔离并还原 `data/`。
+
 ## Pull Request 流程
 
 1. **Fork** 项目到您的 GitHub 账号
@@ -108,6 +120,7 @@ git commit -m "docs: 更新 API 文档"
 ## 测试
 - [ ] 已测试新功能
 - [ ] 已测试相关功能
+- [ ] 已通过 `python -m pytest tests/`
 
 ## 截图（如有 UI 变更）
 ```
@@ -116,7 +129,7 @@ git commit -m "docs: 更新 API 文档"
 
 如果您发现 Bug 或有新功能建议，请：
 
-1. 搜索现有 [Issues](https://github.com/linzizhen/StudyBuddy/issues)
+1. 搜索现有 [Issues](https://github.com/linzizhen/StudyPal/issues)
 2. 创建新的 Issue，包含：
    - 清晰的问题描述
    - 复现步骤
@@ -125,4 +138,4 @@ git commit -m "docs: 更新 API 文档"
 
 ## 许可证
 
-通过提交 Pull Request，您同意您的代码遵循 [MIT License](LICENSE)。
+仓库当前未附带 LICENSE 文件。提交代码前请与维护者确认授权方式。
