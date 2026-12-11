@@ -13,7 +13,7 @@
 
 .challenge-body {
     display: grid;
-    grid-template-columns: 1fr 300px;
+    grid-template-columns: minmax(0, 1fr) 300px;
     gap: 20px;
 }
 
@@ -23,9 +23,9 @@
     align-self: start;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
     .challenge-body {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
     .challenge-side-col {
         position: static;
@@ -851,8 +851,8 @@ textarea.challenge-input {
 /* ==================== 薄荷绿统一主题层（与 dashboard 保持一致） ==================== */
 .page-challenges-wrap,
 .challenge-body {
-    font-family: "Nunito", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
-    color: var(--palette-1e2a33);
+    font-family: var(--font-body);
+    color: var(--color-text);
 }
 .challenge-topbar {
     border-radius: 16px;
