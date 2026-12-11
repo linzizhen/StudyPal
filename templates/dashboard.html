@@ -182,23 +182,23 @@
 
             <div class="stats-row">
                 <div class="stat-card">
-                    <div class="stat-icon">⏱️</div>
-                    <div class="stat-value" id="stat-hours">0.0</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></div>
+                    <div class="stat-value" id="stat-hours"><span class="stat-number">0.0</span><span class="stat-unit">h</span></div>
                     <div class="stat-label">学习时长(H)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">📊</div>
-                    <div class="stat-value" id="stat-pomodoros">0</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M22 20H2"/></svg></div>
+                    <div class="stat-value" id="stat-pomodoros"><span class="stat-number">0</span><span class="stat-unit">个</span></div>
                     <div class="stat-label">番茄钟(个)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">✅</div>
-                    <div class="stat-value" id="stat-tasks">0</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg></div>
+                    <div class="stat-value" id="stat-tasks"><span class="stat-number">0</span><span class="stat-unit">项</span></div>
                     <div class="stat-label">完成任务(项)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">👤</div>
-                    <div class="stat-value" id="stat-days">1</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg></div>
+                    <div class="stat-value" id="stat-days"><span class="stat-number">1</span><span class="stat-unit">天</span></div>
                     <div class="stat-label">学习天数(天)</div>
                 </div>
             </div>
@@ -292,46 +292,82 @@
         <div class="page-section hidden" id="section-growth">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">🌱</span><span>我的成长</span></div>
-                    <div class="title-sub">记录每一天的坚持，看着自己一点点变强</div>
+                    <h1 class="title-main"><span class="title-icon" aria-hidden="true">🌱</span><span>我的成长</span></h1>
+                    <p class="title-sub">记录每一天的坚持，看着自己一点点变强</p>
                 </div>
                 <button class="btn-primary" id="btn-add-subject">+ 添加科目</button>
             </div>
 
-            <div class="exam-countdown-card">
-                <div class="countdown-label">🔥 连续打卡</div>
-                <div class="countdown-number" id="growth-streak">0</div>
-                <div class="countdown-unit">天</div>
-                <div class="countdown-date" id="growth-encourage">每天来学一点，就很了不起啦</div>
-                <div class="growth-extra">
-                    <span class="growth-chip">📚 本周学习 <b id="growth-stat-hours">0.0</b> 小时</span>
-                    <span class="growth-chip">⭐ 本周星星 <b id="growth-stat-stars">0</b> 颗</span>
+            <!-- 今日概览：三个等宽指标，数字都有标签与单位 -->
+            <div class="growth-overview" role="group" aria-label="今日概览">
+                <div class="metric-card metric-card--streak">
+                    <div class="metric-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-label">连续打卡</div>
+                        <div class="metric-value"><span id="growth-streak">0</span><span class="metric-unit">天</span></div>
+                    </div>
+                </div>
+
+                <div class="metric-card metric-card--hours">
+                    <div class="metric-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-label">本周学习</div>
+                        <div class="metric-value"><span id="growth-stat-hours">0.0</span><span class="metric-unit">小时</span></div>
+                    </div>
+                </div>
+
+                <div class="metric-card metric-card--stars">
+                    <div class="metric-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg>
+                    </div>
+                    <div class="metric-body">
+                        <div class="metric-label">本周星星</div>
+                        <div class="metric-value"><span id="growth-stat-stars">0</span><span class="metric-unit">颗</span></div>
+                    </div>
                 </div>
             </div>
 
-            <div class="two-column">
+            <p class="growth-encourage" id="growth-encourage">每天来学一点，就很了不起啦</p>
+
+            <div class="growth-grid">
                 <div class="card">
-                    <h2 class="card-header-title">📋 各科学习进度</h2>
-                    <div class="empty-state-large" id="subject-progress-list">暂无科目数据</div>
+                    <h2 class="card-header-title">各科学习进度</h2>
+                    <div class="subject-progress" id="subject-progress-list">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">📚</div>
+                            <p class="empty-state-text">还没有科目数据</p>
+                            <button class="btn-secondary btn-sm" type="button" data-section="challenges">去我的挑战添加</button>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="card">
-                    <h2 class="card-header-title">⭐ 本周小星星</h2>
-                    <div class="empty-state-large" id="week-stars-grid">还没有点亮星星，今天开始吧</div>
-                    <div class="score-target">
-                        <div id="week-stars-total">本周共 0 颗</div>
-                        <div class="score-diff">完成一个任务点亮 <span class="highlight">一颗星</span></div>
+                    <h2 class="card-header-title">本周小星星</h2>
+                    <div class="stars-grid" id="week-stars-grid" role="img" aria-label="本周点亮的小星星">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">⭐</div>
+                            <p class="empty-state-text">还没有点亮星星，今天开始吧</p>
+                            <button class="btn-secondary btn-sm" type="button" data-section="tasks">去做一个小任务</button>
+                        </div>
+                    </div>
+                    <div class="stars-meta">
+                        <span id="week-stars-total">本周共 0 颗</span>
+                        <span class="stars-hint">完成一个任务点亮一颗星</span>
                     </div>
                 </div>
             </div>
 
             <div class="card">
-                <h2 class="card-header-title">📅 我的足迹</h2>
+                <h2 class="card-header-title">我的足迹</h2>
                 <div class="timeline-list" id="timeline-list">
-                    <div class="timeline-item">
-                        <div class="timeline-name">还没有记录，今天就是第一天</div>
-                        <div class="timeline-badge">现在</div>
-                        <div class="timeline-date">--</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">📅</div>
+                        <p class="empty-state-text">还没有记录，今天就是第一天</p>
+                        <button class="btn-secondary btn-sm" type="button" data-section="pomodoro">开始第一次学习</button>
                     </div>
                 </div>
             </div>
@@ -423,7 +459,7 @@
         <div class="page-section hidden" id="section-tasks">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">✅</span><span>待办任务</span></div>
+                    <h1 class="title-main"><span class="title-icon">✅</span><span>待办任务</span></h1>
                     <div class="title-sub">把要做的写下来，一件一件完成它</div>
                 </div>
                 <div class="badge-row">
@@ -448,7 +484,11 @@
                 <button class="filter-tab" data-filter="completed">已完成</button>
             </div>
             <div class="task-list" id="task-list">
-                <div class="empty-state">暂无任务</div>
+                <div class="empty-state">
+                    <div class="empty-state-icon" aria-hidden="true">✅</div>
+                    <p class="empty-state-text">暂无任务</p>
+                    <button class="btn-secondary btn-sm" type="button" id="btn-empty-add-task">写下一个待办</button>
+                </div>
             </div>
         </div>
 
@@ -456,7 +496,7 @@
         <div class="page-section hidden" id="section-diary">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">📝</span><span>学习日记</span></div>
+                    <h1 class="title-main"><span class="title-icon">📝</span><span>学习日记</span></h1>
                     <div class="title-sub">记下今天的心情与收获，给未来的自己留封信</div>
                 </div>
                 <div class="diary-actions">
@@ -502,7 +542,11 @@
             <div class="card">
                 <h2 class="card-header-title">📖 我的日记</h2>
                 <div id="diary-list">
-                    <div class="empty-state">还没有日记，写下今天的心情吧</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">📝</div>
+                        <p class="empty-state-text">还没有日记，写下今天的心情吧</p>
+                        <button class="btn-secondary btn-sm" type="button" id="btn-empty-write-diary">写今天的第一篇</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -696,42 +740,42 @@
                         <h2 class="card-title">👥 我的搭子</h2>
                         <div class="my-buddies-list" id="buddy-roster">
                             <div class="my-buddy-item active" data-buddy="xiaodou">
-                                <div class="my-buddy-avatar" style="background:#FFD93D;">🌸</div>
+                                <div class="my-buddy-avatar" style="background:var(--palette-ffd93d);">小</div>
                                 <div class="my-buddy-info">
                                     <div class="my-buddy-name">小豆</div>
                                     <div class="my-buddy-level">Lv.1</div>
                                 </div>
                             </div>
                             <div class="my-buddy-item" data-buddy="aran">
-                                <div class="my-buddy-avatar" style="background:#FF6B6B;">🔥</div>
+                                <div class="my-buddy-avatar" style="background:var(--palette-ff6b6b);">燃</div>
                                 <div class="my-buddy-info">
                                     <div class="my-buddy-name">阿燃</div>
                                     <div class="my-buddy-level">Lv.1</div>
                                 </div>
                             </div>
                             <div class="my-buddy-item" data-buddy="xuejie">
-                                <div class="my-buddy-avatar" style="background:#4D96FF;">📚</div>
+                                <div class="my-buddy-avatar" style="background:var(--palette-4d96ff);">师</div>
                                 <div class="my-buddy-info">
                                     <div class="my-buddy-name">小老师</div>
                                     <div class="my-buddy-level">Lv.1</div>
                                 </div>
                             </div>
                             <div class="my-buddy-item" data-buddy="xiaoye">
-                                <div class="my-buddy-avatar" style="background:#C9B1FF;">🌙</div>
+                                <div class="my-buddy-avatar" style="background:var(--palette-c9b1ff);">夜</div>
                                 <div class="my-buddy-info">
                                     <div class="my-buddy-name">小夜</div>
                                     <div class="my-buddy-level">Lv.1</div>
                                 </div>
                             </div>
                             <div class="my-buddy-item" data-buddy="xj">
-                                <div class="my-buddy-avatar" style="background:#FFD93D;">🎭</div>
+                                <div class="my-buddy-avatar" style="background:var(--palette-ffd93d);">戏</div>
                                 <div class="my-buddy-info">
                                     <div class="my-buddy-name">戏精</div>
                                     <div class="my-buddy-level">Lv.1</div>
                                 </div>
                             </div>
                             <div class="my-buddy-item" data-buddy="azheng">
-                                <div class="my-buddy-avatar" style="background:#6C7A89;">🤖</div>
+                                <div class="my-buddy-avatar" style="background:var(--palette-6c7a89);">正</div>
                                 <div class="my-buddy-info">
                                     <div class="my-buddy-name">阿正</div>
                                     <div class="my-buddy-level">Lv.1</div>
@@ -746,7 +790,7 @@
                         <h2 class="card-title">📊 今日学习</h2>
                         <div class="stats-grid">
                             <div class="stat-item">
-                                <div class="stat-value" id="buddy-stat-hours">0h</div>
+                                <div class="stat-value" id="buddy-stat-hours"><span class="stat-number">0</span><span class="stat-unit">h</span></div>
                                 <div class="stat-label">陪伴时长</div>
                             </div>
                             <div class="stat-item">
@@ -767,28 +811,28 @@
         <div class="page-section hidden" id="section-statistics">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">📈</span><span>数据统计</span></div>
+                    <h1 class="title-main"><span class="title-icon">📈</span><span>数据统计</span></h1>
                     <div class="title-sub" id="stats-trend-text">用真实数据看看你的学习节奏，稳稳进步</div>
                 </div>
             </div>
             <div class="stats-row">
                 <div class="stat-card">
-                    <div class="stat-icon">⏱️</div>
-                    <div class="stat-value" id="stats-hours">0.0</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></div>
+                    <div class="stat-value" id="stats-hours"><span class="stat-number">0.0</span><span class="stat-unit">h</span></div>
                     <div class="stat-label">本周学习(h)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🔥</div>
-                    <div class="stat-value" id="stats-streak">0</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+                    <div class="stat-value" id="stats-streak"><span class="stat-number">0</span><span class="stat-unit">天</span></div>
                     <div class="stat-label">连续学习(天)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">🎯</div>
-                    <div class="stat-value" id="stats-total-pomo">0</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg></div>
+                    <div class="stat-value" id="stats-total-pomo"><span class="stat-number">0</span><span class="stat-unit">次</span></div>
                     <div class="stat-label">学习次数(次)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-icon">📊</div>
+                    <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M22 20H2"/></svg></div>
                     <div class="stat-value" id="stats-completion">0%</div>
                     <div class="stat-label">任务完成率</div>
                 </div>
@@ -834,7 +878,7 @@
         <div class="page-section hidden" id="section-memory">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">🧠</span><span>搭子的记忆本</span></div>
+                    <h1 class="title-main"><span class="title-icon">🧠</span><span>搭子的记忆本</span></h1>
                     <div class="title-sub">搭子会记住你在意的事，越聊越懂你</div>
                 </div>
             </div>
@@ -843,18 +887,18 @@
                 <h2 class="card-header-title">📊 记忆统计</h2>
                 <div class="stats-row" id="memory-stats">
                     <div class="stat-card">
-                        <div class="stat-icon">📌</div>
-                        <div class="stat-value" id="memory-count-scenes">0</div>
+                        <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 4h6l-1 6 3 3v2H7v-2l3-3z"/></svg></div>
+                        <div class="stat-value" id="memory-count-scenes"><span class="stat-number">0</span><span class="stat-unit">件</span></div>
                         <div class="stat-label">记住的事</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon">💗</div>
-                        <div class="stat-value" id="memory-count-notes">0</div>
+                        <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-9a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 4.6-7 9-7 9z"/></svg></div>
+                        <div class="stat-value" id="memory-count-notes"><span class="stat-number">0</span><span class="stat-unit">条</span></div>
                         <div class="stat-label">了解你的小习惯</div>
                     </div>
                     <div class="stat-card">
-                        <div class="stat-icon">💬</div>
-                        <div class="stat-value" id="memory-count-convs">0</div>
+                        <div class="stat-icon"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></div>
+                        <div class="stat-value" id="memory-count-convs"><span class="stat-number">0</span><span class="stat-unit">个</span></div>
                         <div class="stat-label">聊过的对话</div>
                     </div>
                 </div>
@@ -873,7 +917,11 @@
             <div class="card">
                 <h2 class="card-header-title">📖 搭子记得的事</h2>
                 <div id="memory-list">
-                    <div class="empty-state">搭子还没记住什么，去和它聊聊天吧</div>
+                    <div class="empty-state">
+                        <div class="empty-state-icon" aria-hidden="true">🧠</div>
+                        <p class="empty-state-text">搭子还没记住什么，去和它聊聊天吧</p>
+                        <button class="btn-secondary btn-sm" type="button" data-section="buddy">去和搭子聊天</button>
+                    </div>
                 </div>
             </div>
         </div>
@@ -881,7 +929,10 @@
         <!-- ---- 我的挑战页 ---- -->
         <div class="page-section hidden" id="section-challenges">
             <div class="page-header">
-                <h1 class="page-title">🏆 我的挑战</h1>
+                <div class="title-stack">
+                    <h1 class="title-main"><span class="title-icon" aria-hidden="true">🏆</span><span>我的挑战</span></h1>
+                    <p class="title-sub">按小学 / 初中分学段记录成绩，看到自己的进步</p>
+                </div>
             </div>
             <!-- 挑战模块脚手架：challenges.js 会往下列各容器内渲染内容 -->
             <div id="page-challenges" class="page-challenges-wrap">
@@ -909,7 +960,7 @@
         <div class="page-section hidden" id="section-settings">
             <div class="page-header">
                 <div class="title-stack">
-                    <div class="title-main"><span class="title-icon">⚙️</span><span>设置</span></div>
+                    <h1 class="title-main"><span class="title-icon">⚙️</span><span>设置</span></h1>
                     <div class="title-sub">调整学习目标、搭子与 AI 配置，让 StudyPal 更懂你</div>
                 </div>
             </div>

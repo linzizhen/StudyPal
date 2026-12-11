@@ -69,6 +69,12 @@ document.addEventListener('DOMContentLoaded', function() {
   updateGreeting();
   loadUserName();
   loadGrowth();
+  loadDashboardOverview();
+  loadStatistics();
+  loadPomodoroStats();
+  loadBuddyPageStats();
+  loadSubjectProgress();
+  loadTimeline();
   loadCaring();
 });
 
@@ -170,7 +176,11 @@ function renderMemoryList(items) {
   if (!box) return;
 
   if (!items.length) {
-    box.innerHTML = '<div class="empty-state">还没找到相关的记忆</div>';
+    box.innerHTML = '<div class="empty-state">'
+      + '<div class="empty-state-icon" aria-hidden="true">🧠</div>'
+      + '<p class="empty-state-text">还没找到相关的记忆</p>'
+      + '<button class="btn-secondary btn-sm" type="button" data-section="buddy">去和搭子聊聊天</button>'
+      + '</div>';
     return;
   }
 
@@ -300,6 +310,11 @@ function initNavigation() {
       loadDiary();
     }
 
+    // 进入设置 → 刷新账户与 AI 配置的当前值
+    if (sectionName === 'settings') {
+      if (typeof loadSettings === 'function') loadSettings();
+    }
+
     updateRightSidebar(sectionName);
     _lastSection = sectionName;
   }
@@ -405,6 +420,55 @@ function loadGrowth() {
     .catch(function() { renderGrowth(fallback); });
 }
 
+// 仪表盘概览：学习时长 / 学习次数 / 完成任务 / 学习天数
+// 数据来自 /api/study/stats 与 /api/tasks/stats，失败时保持 0 而不是显示假数据
+function loadDashboardOverview() {
+  var studyStats = { streak: 0, todayHours: 0, weekHours: 0, sessions: 0 };
+  var taskStats = { completed: 0, total: 0, pending: 0 };
+
+  var pStudy = fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      studyStats = {
+        streak: s.streak_days || 0,
+        todayHours: s.today_hours || 0,
+        weekHours: s.week_hours || 0,
+        sessions: s.total_sessions || 0
+      };
+    })
+    .catch(function() {});
+
+  var pTasks = fetch('/api/tasks/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var t = (data && data.stats) || {};
+      taskStats = {
+        completed: t.completed || 0,
+        total: t.total || 0,
+        pending: t.pending || 0
+      };
+    })
+    .catch(function() {});
+
+  Promise.all([pStudy, pTasks]).then(function() {
+    setText('stat-hours', studyStats.todayHours.toFixed(1));
+    setText('stat-pomodoros', studyStats.sessions);
+    setText('stat-tasks', taskStats.completed);
+    setText('stat-days', studyStats.streak);
+    setText('streak-badge', studyStats.streak + '天连续');
+
+    // 今日目标进度：按任务完成率展示，没有任务时显示 0%
+    var rate = taskStats.total ? Math.round(taskStats.completed / taskStats.total * 100) : 0;
+    var fill = document.getElementById('progress-fill');
+    if (fill) fill.style.width = rate + '%';
+    setText('progress-text', rate + '%');
+    setText('goal-hours', studyStats.todayHours.toFixed(1) + 'h');
+    setText('goal-pomodoros', studyStats.sessions + '次');
+    setText('goal-tasks', taskStats.completed + '/' + taskStats.total + '项');
+  });
+}
+
 function renderGrowth(info) {
   var streak = info.streak || 0;
   var todayHours = info.todayHours || 0;
@@ -425,16 +489,21 @@ function renderGrowth(info) {
   setText('exam-major', stars + ' 颗');
   setText('exam-score', weekHours.toFixed(1) + ' 小时');
 
-  // 星星网格
+  // 星星网格：有星星时逐颗渲染，没有时保留带行动按钮的空状态
   var grid = document.getElementById('week-stars-grid');
   if (grid) {
     if (stars > 0) {
       var marks = [];
-      for (var i = 0; i < stars; i++) marks.push('⭐');
-      grid.textContent = marks.join(' ');
-      grid.classList.remove('empty-state-large');
-    } else {
-      grid.textContent = '还没有点亮星星，今天开始吧';
+      for (var i = 0; i < stars; i++) {
+        marks.push('<span class="star" aria-hidden="true">★</span>');
+      }
+      grid.innerHTML = marks.join('');
+    } else if (!grid.querySelector('.empty-state')) {
+      grid.innerHTML = '<div class="empty-state">'
+        + '<div class="empty-state-icon" aria-hidden="true">⭐</div>'
+        + '<p class="empty-state-text">还没有点亮星星，今天开始吧</p>'
+        + '<button class="btn-secondary btn-sm" type="button" data-section="tasks">去做一个小任务</button>'
+        + '</div>';
     }
   }
 
@@ -446,6 +515,203 @@ function renderGrowth(info) {
     else if (todayHours > 0) encourage.textContent = '今天学过了，给自己点个赞吧';
     else encourage.textContent = '每天来学一点，就很了不起啦';
   }
+}
+
+// 各科学习进度：数据来自「我的挑战」
+function loadSubjectProgress() {
+  var box = document.getElementById('subject-progress-list');
+  if (!box) return;
+
+  fetch('/api/challenges')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var payload = (data && data.data) || {};
+      var challenges = payload.challenges || [];
+      var active = challenges.find(function(c) { return c.id === payload.active_challenge_id; }) || challenges[0];
+      var subjects = (active && active.subjects) || [];
+      renderSubjectProgress(subjects);
+    })
+    .catch(function() { renderSubjectProgress([]); });
+}
+
+function renderSubjectProgress(subjects) {
+  var box = document.getElementById('subject-progress-list');
+  if (!box) return;
+
+  if (!subjects.length) {
+    box.innerHTML = '<div class="empty-state">'
+      + '<div class="empty-state-icon" aria-hidden="true">📚</div>'
+      + '<p class="empty-state-text">还没有科目数据</p>'
+      + '<button class="btn-secondary btn-sm" type="button" data-section="challenges">去我的挑战添加</button>'
+      + '</div>';
+    return;
+  }
+
+  box.innerHTML = subjects.map(function(s) {
+    var full = Number(s.full_score) || 100;
+    var score = Number(s.current_score) || 0;
+    var ratio = Math.max(0, Math.min(100, Math.round(score / full * 100)));
+    return '<div class="subject-row">'
+      + '<div class="subject-row-head">'
+      + '<span>' + escapeHtml(s.name || '学科') + '</span>'
+      + '<span class="subject-row-score">' + score + ' / ' + full + '</span>'
+      + '</div>'
+      + '<div class="subject-bar" role="progressbar" aria-valuenow="' + ratio + '" aria-valuemin="0" aria-valuemax="100" aria-label="' + escapeHtml(s.name || '学科') + ' 进度">'
+      + '<div class="subject-bar-fill" style="width:' + ratio + '%"></div>'
+      + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+// 我的足迹：数据来自成长时间线
+function loadTimeline() {
+  var box = document.getElementById('timeline-list');
+  if (!box) return;
+
+  fetch('/api/timeline?limit=5')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var events = (data && data.events) || [];
+      renderTimeline(events);
+    })
+    .catch(function() { renderTimeline([]); });
+}
+
+function renderTimeline(events) {
+  var box = document.getElementById('timeline-list');
+  if (!box) return;
+
+  if (!events.length) {
+    box.innerHTML = '<div class="empty-state">'
+      + '<div class="empty-state-icon" aria-hidden="true">📅</div>'
+      + '<p class="empty-state-text">还没有记录，今天就是第一天</p>'
+      + '<button class="btn-secondary btn-sm" type="button" data-section="pomodoro">开始第一次学习</button>'
+      + '</div>';
+    return;
+  }
+
+  box.innerHTML = events.map(function(e) {
+    return '<div class="timeline-item">'
+      + '<div class="timeline-name">' + escapeHtml(e.title || e.summary || '记录') + '</div>'
+      + '<div class="timeline-badge">' + escapeHtml(e.type || '成长') + '</div>'
+      + '<div class="timeline-date">' + escapeHtml((e.date || '').slice(0, 10)) + '</div>'
+      + '</div>';
+  }).join('');
+}
+
+// 数据统计页：指标卡 + 三个环形图，全部来自真实接口
+function loadStatistics() {
+  var study = { streak: 0, todayHours: 0, weekHours: 0, sessions: 0 };
+  var tasks = { completed: 0, total: 0, completionRate: 0 };
+
+  var pStudy = fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      study = {
+        streak: s.streak_days || 0,
+        todayHours: s.today_hours || 0,
+        weekHours: s.week_hours || 0,
+        sessions: s.total_sessions || 0
+      };
+    })
+    .catch(function() {});
+
+  var pTasks = fetch('/api/tasks/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var t = (data && data.stats) || {};
+      tasks = {
+        completed: t.completed || 0,
+        total: t.total || 0,
+        completionRate: t.completion_rate || 0
+      };
+    })
+    .catch(function() {});
+
+  Promise.all([pStudy, pTasks]).then(function() {
+    setText('stats-hours', study.weekHours.toFixed(1));
+    setText('stats-streak', study.streak);
+    setText('stats-total-pomo', study.sessions);
+    setText('stats-completion', tasks.completionRate + '%');
+
+    // 今日目标：以 2 小时为默认目标
+    var todayGoal = 2;
+    var todayPct = Math.min(100, Math.round(study.todayHours / todayGoal * 100));
+    setGauge('g-today', todayPct);
+    setText('g-today-pct', todayPct + '%');
+    setText('g-today-sub', study.todayHours.toFixed(1) + ' / ' + todayGoal + ' h');
+
+    // 本周目标：以 14 小时为默认目标
+    var weekGoal = 14;
+    var weekPct = Math.min(100, Math.round(study.weekHours / weekGoal * 100));
+    setGauge('g-week', weekPct);
+    setText('g-week-pct', weekPct + '%');
+    setText('g-week-sub', study.weekHours.toFixed(1) + ' / ' + weekGoal + ' h');
+
+    // 任务完成率
+    var taskPct = tasks.total ? Math.round(tasks.completed / tasks.total * 100) : 0;
+    setGauge('g-task', taskPct);
+    setText('g-task-pct', taskPct + '%');
+    setText('g-task-sub', tasks.completed + ' / ' + tasks.total + ' 项');
+  });
+}
+
+// 番茄钟页：今日番茄数、累计次数、累计分钟、连续天数与最近记录
+function loadPomodoroStats() {
+  fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      var sessions = s.total_sessions || 0;
+      var todayHours = s.today_hours || 0;
+
+      setText('pomo-today-count', '今日 ' + Math.round(todayHours * 60 / 25) + ' 个番茄');
+      setText('pomo-stat-count', sessions);
+      setText('pomo-stat-min', Math.round(todayHours * 60));
+      setText('pomo-stat-streak', s.streak_days || 0);
+    })
+    .catch(function() {});
+}
+
+// 搭子页状态：等级、亲密度、今日陪伴时长
+function loadBuddyPageStats() {
+  fetch('/api/buddy/role/level')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var level = (data && data.level) || {};
+      var lv = level.level || 1;
+      var progress = level.progress || 0;
+      setText('profile-level', lv);
+      setText('intimacy-level', lv);
+      var fill = document.getElementById('buddy-intimacy-fill');
+      if (fill) fill.style.width = progress + '%';
+    })
+    .catch(function() {});
+
+  fetch('/api/study/stats')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var s = (data && data.stats) || {};
+      // 数值与单位分开渲染：单位是独立的 .stat-unit 节点
+      var hoursEl = document.getElementById('buddy-stat-hours');
+      if (hoursEl) {
+        var numberEl = hoursEl.querySelector('.stat-number');
+        if (numberEl) numberEl.textContent = (s.today_hours || 0).toFixed(1);
+        else hoursEl.textContent = (s.today_hours || 0).toFixed(1) + 'h';
+      }
+    })
+    .catch(function() {});
+}
+
+// 环形进度：r=52，周长 2πr
+var GAUGE_CIRCUMFERENCE = 2 * Math.PI * 52;
+
+function setGauge(prefix, percent) {
+  var circle = document.getElementById(prefix + '-fill');
+  if (!circle) return;
+  circle.style.strokeDasharray = GAUGE_CIRCUMFERENCE;
+  circle.style.strokeDashoffset = GAUGE_CIRCUMFERENCE * (1 - percent / 100);
 }
 
 function setText(id, value) {
@@ -709,6 +975,11 @@ function initTasks() {
     });
   }
 
+  // 空状态的行动按钮：把焦点交给输入框，减少一步
+  var emptyAddBtn = document.getElementById('btn-empty-add-task');
+  if (emptyAddBtn && input) {
+    emptyAddBtn.addEventListener('click', function() { input.focus(); });
+  }
   tabs.forEach(function(tab) {
     tab.addEventListener('click', function() {
       tabs.forEach(function(t) { t.classList.remove('active'); });
@@ -741,7 +1012,18 @@ function loadDiary() {
     var box = document.getElementById('diary-list');
     if (!box) return;
     if (!_diaryEntries.length) {
-      box.innerHTML = '<div class="empty-state">还没有日记，写下今天的心情吧</div>';
+      box.innerHTML = '<div class="empty-state">'
+        + '<div class="empty-state-icon" aria-hidden="true">📝</div>'
+        + '<p class="empty-state-text">还没有日记，写下今天的心情吧</p>'
+        + '<button class="btn-secondary btn-sm" type="button" id="btn-empty-write-diary">写今天的第一篇</button>'
+        + '</div>';
+      var writeBtn = document.getElementById('btn-empty-write-diary');
+      if (writeBtn) {
+        writeBtn.addEventListener('click', function() {
+          var content = document.getElementById('diary-content');
+          if (content) content.focus();
+        });
+      }
       return;
     }
     box.innerHTML = _diaryEntries.map(function(e) {
@@ -823,6 +1105,19 @@ function deleteDiary(id) {
 }
 
 function initDiary() {
+  // 历史记录按钮：滚动到「我的日记」列表
+  var historyBtn = document.getElementById('btn-diary-history');
+  if (historyBtn) {
+    historyBtn.addEventListener('click', function() {
+      var list = document.getElementById('diary-list');
+      if (list) {
+        list.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var card = list.closest('.card');
+        if (card) card.focus && card.focus();
+      }
+    });
+  }
+
   var saveBtn = document.getElementById('btn-save-diary');
   var contentEl = document.getElementById('diary-content');
   var wordCountEl = document.getElementById('diary-word-count');
@@ -1257,13 +1552,62 @@ function notifyStudyTime(minutes) {
 // ============================================================
 // 设置
 // ============================================================
+// 每日学习目标存后端档案（daily_goal_minutes，单位分钟）；
+// 番茄专注时长是纯前端偏好，存 localStorage。
+function loadSettings() {
+  fetch('/api/buddy/profile')
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      var user = (data && data.profile && data.profile.user) || {};
+      var hoursEl = document.getElementById('settings-hours-target');
+      if (hoursEl && user.daily_goal_minutes) {
+        hoursEl.value = (user.daily_goal_minutes / 60).toFixed(1).replace(/\.0$/, '');
+      }
+    })
+    .catch(function() {});
+
+  try {
+    var durationEl = document.getElementById('settings-pomo-duration');
+    var savedDuration = localStorage.getItem('pomoDuration');
+    if (durationEl && savedDuration) durationEl.value = savedDuration;
+  } catch (e) {}
+}
+
+function saveSettings() {
+  var hoursEl = document.getElementById('settings-hours-target');
+  var durationEl = document.getElementById('settings-pomo-duration');
+
+  var hours = hoursEl ? parseFloat(hoursEl.value) : NaN;
+  if (isNaN(hours) || hours <= 0) {
+    showToast('请填写有效的学习目标');
+    return;
+  }
+
+  fetch('/api/buddy/profile', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ daily_goal_minutes: Math.round(hours * 60) })
+  })
+    .then(function(r) { return r.ok ? r.json() : null; })
+    .then(function(data) {
+      if (!data || !data.success) {
+        showToast('保存失败，请稍后再试');
+        return;
+      }
+      if (durationEl) {
+        try { localStorage.setItem('pomoDuration', durationEl.value); } catch (e) {}
+      }
+      showToast('设置已保存');
+    })
+    .catch(function() { showToast('保存失败，网络异常'); });
+}
+
 function initSettings() {
   var saveBtn = document.getElementById('btn-save-settings');
   if (saveBtn) {
-    saveBtn.addEventListener('click', function() {
-      showToast('设置已保存！');
-    });
+    saveBtn.addEventListener('click', saveSettings);
   }
+  loadSettings();
 
   // 账户状态卡
   initAccountStatus();

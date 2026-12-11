@@ -307,3 +307,89 @@ def test_spacing_tokens_exist():
     assert not missing, f"tokens.css 缺少：{missing}"
 
 
+# ==================== 7. 数据容器必须有渲染逻辑 ====================
+
+# 成长页里由 JS 填充的容器
+GROWTH_DATA_CONTAINERS = [
+    "subject-progress-list",
+    "week-stars-grid",
+    "timeline-list",
+]
+
+
+def test_data_containers_are_rendered_by_js():
+    """数据容器的 id 必须同时出现在 HTML 与 dashboard.js 中。
+
+    背景：截图里的成长页有两个卡片永远显示占位文案，
+    因为 subject-progress-list / timeline-list 在 JS 中零引用。
+    """
+    html = _read(DASHBOARD)
+    js = _read(os.path.join(PROJECT_ROOT, "static", "js", "dashboard.js"))
+
+    missing_html = [i for i in GROWTH_DATA_CONTAINERS if f'id="{i}"' not in html]
+    missing_js = [i for i in GROWTH_DATA_CONTAINERS if i not in js]
+
+    assert not missing_html, f"HTML 缺少容器：{missing_html}"
+    assert not missing_js, f"dashboard.js 从未引用这些容器（永远不会渲染）：{missing_js}"
+
+
+def test_empty_states_offer_an_action():
+    """空状态必须给出可点的下一步，而不是只有一句占位文字。
+
+    页面级空状态（模板内静态渲染的）统一检查；
+    动态渲染的空状态由 test_data_containers_are_rendered_by_js 与
+    test_inline_empty_states_offer_an_action 覆盖。
+    """
+    html = _read(DASHBOARD)
+    blocks = re.findall(r'<div class="empty-state">(.*?)</div>\s*</div>', html, re.S)
+    assert blocks, "模板里没有任何空状态"
+    offenders = [b[:80] for b in blocks if "<button" not in b]
+    assert not offenders, f"空状态缺少行动按钮：{offenders}"
+
+
+def test_inline_empty_states_offer_an_action():
+    """JS 里拼出来的空状态同样必须带按钮。"""
+    js = _read(os.path.join(PROJECT_ROOT, "static", "js", "dashboard.js"))
+    blocks = re.findall(r"'<div class=\"empty-state\">'(.*?)'</div>'", js, re.S)
+    assert blocks, "JS 中没有空状态模板"
+    offenders = [b[:80] for b in blocks if "<button" not in b]
+    assert not offenders, f"JS 空状态缺少行动按钮：{offenders}"
+
+
+# ==================== 8. 指标卡规范 ====================
+
+STAT_ICON = re.compile(r'<div class="stat-icon">(.*?)</div>', re.S)
+
+
+def test_stat_card_icons_are_svg():
+    """指标卡图标必须是 SVG，而不是 emoji（设计库明确要求）。"""
+    html = _read(DASHBOARD)
+    icons = STAT_ICON.findall(html)
+    assert icons, "模板里没有指标卡图标"
+
+    offenders = [icon[:40] for icon in icons if "<svg" not in icon]
+    assert not offenders, (
+        f"仍有 {len(offenders)} 个指标卡用 emoji 当图标：{offenders[:6]}"
+    )
+
+
+def test_stat_values_have_units():
+    """指标卡的数值单位要单独成元素，便于排版与读屏。"""
+    html = _read(DASHBOARD)
+    values = re.findall(r'<div class="stat-value" id="([^"]+)">([^<]*)</div>', html)
+    assert values, "模板里没有指标卡数值"
+
+    # 纯数字类指标（时长/个数/天数）应带 .stat-unit，百分比可以不拆
+    offenders = []
+    for element_id, content in values:
+        text = content.strip()
+        if text.endswith("%"):
+            continue
+        if re.search(r"[A-Za-z\u4e00-\u9fff]", text) and "stat-unit" not in content:
+            offenders.append(f"{element_id}: {text}")
+    assert not offenders, f"数值未拆分单位：{offenders}"
+
+
+
+
+
