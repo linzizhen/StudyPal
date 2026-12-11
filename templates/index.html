@@ -117,6 +117,28 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>今日待办</h2>
+                        <button class="btn btn-sm btn-ghost" type="button" data-goto="tasks">查看全部</button>
+                    </div>
+                    <div class="list" id="home-todo">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">✅</div>
+                            <p class="empty-state-text">今天还没有待办</p>
+                            <button class="btn btn-secondary btn-sm" type="button" data-goto="tasks">去添加一个</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2>最近的小星星</h2>
+                        <button class="btn btn-sm btn-ghost" type="button" data-goto="achievements">看成就</button>
+                    </div>
+                    <div class="list" id="home-achievements"></div>
+                </div>
             </div>
         </section>
 
