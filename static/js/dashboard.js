@@ -310,6 +310,11 @@ function initNavigation() {
       loadDiary();
     }
 
+    // 进入设置 → 刷新账户与 AI 配置的当前值
+    if (sectionName === 'settings') {
+      if (typeof loadSettings === 'function') loadSettings();
+    }
+
     updateRightSidebar(sectionName);
     _lastSection = sectionName;
   }
