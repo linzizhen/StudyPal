@@ -1,76 +1,40 @@
 # Python
 __pycache__/
 *.py[cod]
-*$py.class
-*.so
 .Python
 build/
-develop-eggs/
 dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
 *.egg-info/
-.installed.cfg
-*.egg
 
-# Virtual Environment
+# 铏氭嫙鐜
 .venv/
 venv/
-ENV/
 env/
 
-# IDE
+# 缂栬緫鍣ㄤ笌绯荤粺
 .vscode/
 .idea/
 *.swp
-*.swo
-*~
-
-# OS
 .DS_Store
 Thumbs.db
 
-# Data files (optional - uncomment if you don't want to commit data)
-data/*.json
-
-# Logs
-*.log
-
-# Environment variables
+# 杩愯鏁版嵁涓庡瘑閽?data/
+src/data/
 .env
 .env.local
-
-# Database
 *.db
-*.sqlite
 *.sqlite3
 
-.cursor/
-src/data/
+# 娴嬭瘯浜х墿
+.pytest_cache/
 .pytest-tmp/
 .pytest-data-backup/
 
-# 提交信息临时文件
-.msg.txt
-commit_msg_tmp.txt
-
+# 鏃ュ織涓庝复鏃舵枃浠?*.log
+*.err
+*.tmp
 .cmsg.txt
 *.cmsg.txt
 
-# 设计预览与截图产物（本地调试用，不入库）
-design-preview.html
-design-after.png
-running-app.png
-screenshots/
-.ds-master.md
-
-# 测试缓存
-.pytest_cache/
-pytest-cache-files-*/
+# pytest 临时根目录
+pytest-of-*/
