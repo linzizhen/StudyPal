@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyPal · 学习搭子</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+    <!-- tokens.css 必须最先加载：它是颜色的唯一来源 -->
+    <link rel="stylesheet" href="/static/css/tokens.css">
+    <link rel="stylesheet" href="/static/css/app.css">
+</head>
+<body>
+<div class="app">
+    <!-- ==================== 侧边导航 ==================== -->
+    <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true">S</span>
+            <div>
+                <div class="brand-name">StudyPal</div>
+                <div class="brand-tagline">学习搭子</div>
+            </div>
+        </div>
+
+        <nav class="nav" id="nav">
+            <button class="nav-item active" type="button" data-section="home">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+                <span class="nav-text">首页</span>
+            </button>
+            <button class="nav-item" type="button" data-section="buddy">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 21l1.9-5.4A8 8 0 1 1 21 12z"/></svg></span>
+                <span class="nav-text">搭子</span>
+            </button>
+            <button class="nav-item" type="button" data-section="study">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span>
+                <span class="nav-text">学习</span>
+            </button>
+            <button class="nav-item" type="button" data-section="tasks">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                <span class="nav-text">待办</span>
+            </button>
+            <button class="nav-item" type="button" data-section="diary">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6"/><path d="M8 11h6"/></svg></span>
+                <span class="nav-text">日记</span>
+            </button>
+            <button class="nav-item" type="button" data-section="achievements">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8 14-2 8 6-3 6 3-2-8"/></svg></span>
+                <span class="nav-text">成就</span>
+            </button>
+            <button class="nav-item" type="button" data-section="settings">
+                <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2 2 2 0 1 1-4 0 1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1A1.7 1.7 0 0 0 3 15a2 2 0 1 1 0-4 1.7 1.7 0 0 0 1.5-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1A1.7 1.7 0 0 0 10 4.6a2 2 0 1 1 4 0 1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1A1.7 1.7 0 0 0 21 11a2 2 0 1 1 0 4 1.7 1.7 0 0 0-1.6 1z"/></svg></span>
+                <span class="nav-text">设置</span>
+            </button>
+        </nav>
+    </aside>
+
+    <!-- ==================== 主内容 ==================== -->
+    <main class="main" id="main">
+        <!-- 首页 -->
+        <section class="page-section" id="section-home" aria-labelledby="title-home">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-home">你好<span id="home-name"></span></h1>
+                    <p class="page-sub">今天想学点什么？</p>
+                </div>
+                <button class="btn btn-primary" type="button" id="btn-quick-start">开始学习</button>
+            </div>
+
+            <div class="metrics" id="home-metrics">
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/><path d="M9 2h6"/></svg></span>
+                    <div>
+                        <div class="metric-label">今日学习</div>
+                        <div class="metric-value"><span id="home-today-hours">0.0</span><span class="metric-unit">小时</span></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+                    <div>
+                        <div class="metric-label">连续打卡</div>
+                        <div class="metric-value"><span id="home-streak">0</span><span class="metric-unit">天</span></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+                    <div>
+                        <div class="metric-label">完成任务</div>
+                        <div class="metric-value"><span id="home-tasks">0</span><span class="metric-unit">项</span></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+                    <div>
+                        <div class="metric-label">本周学习</div>
+                        <div class="metric-value"><span id="home-week-hours">0.0</span><span class="metric-unit">小时</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-grid">
+                <div class="card">
+                    <div class="card-header"><h2>今日进度</h2><span class="tag" id="home-progress-tag">0%</span></div>
+                    <div class="progress" role="progressbar" aria-label="今日学习目标进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="home-progress">
+                        <div class="progress-fill" id="home-progress-fill" style="width:0%"></div>
+                    </div>
+                    <p class="page-sub" id="home-progress-text">还没有学习记录，从一个小任务开始吧。</p>
+                </div>
+
+                <div class="card">
+                    <div class="card-header"><h2>搭子来找你</h2></div>
+                    <div class="chat" id="home-caring" style="min-height:120px;max-height:220px;">
+                        <div class="empty-state">
+                            <div class="empty-state-icon" aria-hidden="true">💬</div>
+                            <p class="empty-state-text">搭子正在等你开始今天的学习</p>
+                            <button class="btn btn-secondary btn-sm" type="button" data-goto="buddy">去和搭子聊聊</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 搭子 -->
+        <section class="page-section hidden" id="section-buddy" aria-labelledby="title-buddy">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-buddy">和搭子聊聊</h1>
+                    <p class="page-sub">选一个你喜欢的搭子，聊学习、聊心情都行。</p>
+                </div>
+                <button class="btn btn-secondary btn-sm" type="button" id="btn-clear-chat">清空对话</button>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>选择搭子</h2></div>
+                <div class="mood-grid" id="buddy-roles" role="group" aria-label="搭子角色"></div>
+            </div>
+
+            <div class="card">
+                <div class="chat" id="buddy-messages" aria-live="polite">
+                    <div class="bubble bubble-buddy">你好呀~我是小豆，今天想聊点什么？</div>
+                </div>
+                <div class="chat-input-row">
+                    <textarea class="textarea" id="buddy-input" rows="1" placeholder="和搭子聊聊，或输入知识点让它讲解…" aria-label="给搭子的消息"></textarea>
+                    <button class="btn btn-primary" type="button" id="btn-send-buddy" aria-label="发送消息">发送</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 学习 -->
+        <section class="page-section hidden" id="section-study" aria-labelledby="title-study">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-study">专注学习</h1>
+                    <p class="page-sub">开始计时，结束时自动记录这一段学习。</p>
+                </div>
+            </div>
+
+            <div class="cta-row" style="display:flex;gap:var(--space-3);flex-wrap:wrap;">
+                <button class="btn btn-primary" type="button" id="btn-study-start">开始学习</button>
+                <button class="btn btn-secondary" type="button" id="btn-study-stop">结束并记录</button>
+            </div>
+
+            <div class="metrics">
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2"/></svg></span>
+                    <div>
+                        <div class="metric-label">今日学习</div>
+                        <div class="metric-value"><span id="study-today">0</span><span class="metric-unit">分钟</span></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-6"/><path d="M22 20H2"/></svg></span>
+                    <div>
+                        <div class="metric-label">本周学习</div>
+                        <div class="metric-value"><span id="study-week">0.0</span><span class="metric-unit">小时</span></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+                    <div>
+                        <div class="metric-label">连续打卡</div>
+                        <div class="metric-value"><span id="study-streak">0</span><span class="metric-unit">天</span></div>
+                    </div>
+                </div>
+                <div class="metric">
+                    <span class="metric-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span>
+                    <div>
+                        <div class="metric-label">累计次数</div>
+                        <div class="metric-value"><span id="study-sessions">0</span><span class="metric-unit">次</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>最近的学习记录</h2></div>
+                <div class="list" id="study-recent"></div>
+            </div>
+        </section>
+
+        <!-- 待办 -->
+        <section class="page-section hidden" id="section-tasks" aria-labelledby="title-tasks">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-tasks">待办任务</h1>
+                    <p class="page-sub">把要做的事写下来，一件件搞定。</p>
+                </div>
+                <span class="tag" id="tasks-summary">0 / 0</span>
+            </div>
+
+            <div class="card">
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field-label" for="task-title">任务内容</label>
+                        <input class="input" id="task-title" type="text" placeholder="比如：背 20 个英语单词" maxlength="120">
+                    </div>
+                    <button class="btn btn-primary" type="button" id="btn-add-task">添加任务</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h2>我的清单</h2>
+                    <div role="group" aria-label="筛选任务" style="display:flex;gap:var(--space-1);">
+                        <button class="btn btn-sm btn-secondary" type="button" data-task-filter="all">全部</button>
+                        <button class="btn btn-sm btn-ghost" type="button" data-task-filter="pending">待完成</button>
+                        <button class="btn btn-sm btn-ghost" type="button" data-task-filter="completed">已完成</button>
+                    </div>
+                </div>
+                <div class="list" id="task-list"></div>
+            </div>
+        </section>
+
+        <!-- 日记 -->
+        <section class="page-section hidden" id="section-diary" aria-labelledby="title-diary">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-diary">心情日记</h1>
+                    <p class="page-sub">记下今天的心情，搭子会记得。</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>今天心情怎么样？</h2></div>
+                <div class="mood-grid" id="mood-grid" role="group" aria-label="情绪等级"></div>
+                <div class="field">
+                    <label class="field-label" for="diary-event">今天最难忘的事</label>
+                    <input class="input" id="diary-event" type="text" placeholder="比如：数学小测进步了" maxlength="120">
+                </div>
+                <div class="field">
+                    <label class="field-label" for="diary-words">想对搭子说的话</label>
+                    <textarea class="textarea" id="diary-words" placeholder="写点什么都可以…" maxlength="300"></textarea>
+                </div>
+                <div><button class="btn btn-primary" type="button" id="btn-save-diary">保存日记</button></div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>我的日记</h2></div>
+                <div class="list" id="diary-list"></div>
+            </div>
+        </section>
+
+        <!-- 成就 -->
+        <section class="page-section hidden" id="section-achievements" aria-labelledby="title-achievements">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-achievements">成就徽章</h1>
+                    <p class="page-sub">坚持学习、完成任务，就会点亮更多徽章。</p>
+                </div>
+                <span class="tag" id="achievements-summary">0 / 0</span>
+            </div>
+            <div class="card">
+                <div class="badge-grid" id="badge-grid"></div>
+            </div>
+        </section>
+
+        <!-- 设置 -->
+        <section class="page-section hidden" id="section-settings" aria-labelledby="title-settings">
+            <div class="page-header">
+                <div>
+                    <h1 class="page-title" id="title-settings">设置</h1>
+                    <p class="page-sub">调整学习目标、搭子与 AI 配置。</p>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>学习目标</h2></div>
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field-label" for="setting-goal">每日学习目标（分钟）</label>
+                        <input class="input" id="setting-goal" type="number" min="10" max="720" step="10" value="60">
+                    </div>
+                    <button class="btn btn-primary" type="button" id="btn-save-goal">保存目标</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>AI 模型</h2></div>
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field-label" for="setting-model">预设模型</label>
+                        <select class="select" id="setting-model"></select>
+                    </div>
+                    <button class="btn btn-primary" type="button" id="btn-save-model">使用该模型</button>
+                </div>
+                <p class="page-sub" id="setting-model-current">当前：加载中…</p>
+
+                <div class="form-row">
+                    <div class="field">
+                        <label class="field-label" for="custom-base-url">自定义 API 地址</label>
+                        <input class="input" id="custom-base-url" type="text" placeholder="https://api.example.com/v1">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="custom-model-name">模型名称</label>
+                        <input class="input" id="custom-model-name" type="text" placeholder="比如 deepseek-chat">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="custom-api-key">API Key</label>
+                        <input class="input" id="custom-api-key" type="password" placeholder="sk-…" autocomplete="off">
+                    </div>
+                    <button class="btn btn-secondary" type="button" id="btn-save-custom">保存自定义模型</button>
+                    <button class="btn btn-ghost" type="button" id="btn-test-model">测试连接</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header"><h2>账号</h2></div>
+                <p class="page-sub" id="account-status">未登录</p>
+                <div class="form-row" id="password-row">
+                    <div class="field">
+                        <label class="field-label" for="old-password">原密码</label>
+                        <input class="input" id="old-password" type="password" autocomplete="current-password">
+                    </div>
+                    <div class="field">
+                        <label class="field-label" for="new-password">新密码</label>
+                        <input class="input" id="new-password" type="password" autocomplete="new-password">
+                    </div>
+                    <button class="btn btn-secondary" type="button" id="btn-change-password">修改密码</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/static/js/api.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
