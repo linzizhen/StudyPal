@@ -148,6 +148,44 @@
       setText('home-tasks', (data.stats || {}).completed || 0);
     }).catch(function () {});
 
+    API.tasks('pending').then(function (data) {
+      var box = $('home-todo');
+      if (!box) return;
+      var pending = (data.tasks || []).slice(0, 3);
+      box.innerHTML = '';
+      if (!pending.length) {
+        box.appendChild(emptyState('✅', '今天还没有待办', '去添加一个', 'tasks'));
+        return;
+      }
+      pending.forEach(function (task) {
+        box.appendChild(el('div', { class: 'list-item' }, [
+          el('div', { class: 'list-item-main' }, [
+            el('div', { class: 'list-item-title', text: task.title })
+          ])
+        ]));
+      });
+    }).catch(function () {});
+
+    API.achievements().then(function (data) {
+      var box = $('home-achievements');
+      if (!box) return;
+      var unlocked = (data.achievements || []).filter(function (a) { return a.unlocked; }).slice(0, 3);
+      box.innerHTML = '';
+      if (!unlocked.length) {
+        box.appendChild(emptyState('🏅', '还没有点亮徽章', '去看全部成就', 'achievements'));
+        return;
+      }
+      unlocked.forEach(function (achievement) {
+        box.appendChild(el('div', { class: 'list-item' }, [
+          el('span', { class: 'badge-icon', 'aria-hidden': 'true', text: achievement.icon }),
+          el('div', { class: 'list-item-main' }, [
+            el('div', { class: 'list-item-title', text: achievement.name }),
+            el('div', { class: 'list-item-meta', text: achievement.description })
+          ])
+        ]));
+      });
+    }).catch(function () {});
+
     API.buddyLevel().then(function (data) {
       var level = data.level || {};
       setText('home-name', '');

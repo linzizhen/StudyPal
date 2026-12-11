@@ -124,10 +124,11 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   min-width: 0;
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;              /* 内容居中，避免右侧大片留白 */
   padding: var(--space-6) var(--space-8);
   gap: var(--space-6);
-  max-width: var(--content-max);
-  width: 100%;
 }
 
 /* ------------------------------ 页头 ------------------------------ */
@@ -155,7 +156,11 @@ p { margin: 0; }
   display: flex;
   flex-direction: column;
   gap: var(--space-6);
+  /* 内容少时也不要缩成一团：保持整行铺满 */
+  width: 100%;
 }
+
+.page-header { min-height: var(--touch-target); }
 
 /* ------------------------------ 指标卡 ------------------------------ */
 .metrics {
@@ -200,6 +205,9 @@ p { margin: 0; }
 }
 
 .metric-unit { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+
+/* 指标卡在宽屏下不要拉得过长：限制单卡最大宽度 */
+.metric { max-width: 320px; }
 
 /* ------------------------------ 卡片 ------------------------------ */
 .card {
